@@ -8,6 +8,14 @@
 #results tr.md-s td,#results tr.md-b td{color:var(--ink)}
 #results td.rk{font-weight:700}
 /* tie for the lowest place: the tied athletes' lines flash */
+@keyframes outrow{0%,100%{background:color-mix(in srgb,#D93B36 14%,var(--panel))}50%{background:color-mix(in srgb,#D93B36 45%,var(--panel))}}
+@keyframes outring{0%,100%{opacity:1}50%{opacity:.1}}
+#results tr.justout td,#results tr.justout td:first-child,#board tr.justout td{animation:outrow 1s ease-in-out infinite;color:var(--ink)!important;font-weight:700}
+#results tr.justout td:first-child,#board tr.justout td:first-child{box-shadow:inset 4px 0 0 #D93B36}
+body[dir="rtl"] #results tr.justout td:first-child,body[dir="rtl"] #board tr.justout td:first-child{box-shadow:inset -4px 0 0 #D93B36}
+.pill.justout{border-color:#D93B36;background:#D93B36;color:#fff;font-weight:700}
+.tok.justout .ring{animation:outring .7s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){#results tr.justout td,#board tr.justout td{animation:none;background:color-mix(in srgb,#D93B36 30%,var(--panel))}.tok.justout .ring{animation:none}}
 @keyframes tieflash{0%,100%{background:var(--panel)}50%{background:color-mix(in srgb, #F5A623 55%, var(--panel))}}
 #results tr.tie td,#results tr.tie td:first-child,#board tr.tie td{animation:tieflash 1s ease-in-out infinite; color:var(--ink)}
 #results tr.tie td:first-child,#board tr.tie td:first-child{box-shadow:inset 4px 0 0 #F5A623}
@@ -489,7 +497,7 @@ ar:{eyebrow:"المسدس السريع 25م رجال · نهائي ISSF · 8 م�
  scen:["سيناريو نتائج جديد…","تعادل يُحسم برقم البداية (8–5)","رمي فض تعادل على المركز الرابع","رمي فض تعادل على البرونزية","رمي فض تعادل بعد المجموعة 8 (الذهبية)"],fromStart:"↺ إعادة من البداية",
  names:"أسماء المتأهلين (اختياري)",usenames:"استخدام أسماء المتأهلين",nameshelp:"اكتب اسم العائلة لكل رامٍ حسب رقم البداية في النهائي (1 = الأعلى في التأهيل). الدولة اختيارية. رئيس الميدان ينادي اسم العائلة، والاسم يظهر في الملعب ولوحة النتائج.",pasteph:"أو الصق القائمة هنا، اسم في كل سطر بالترتيب:\nMUELLER GER\nPETER GER\n…",fill:"تعبئة من القائمة",clearn:"مسح الأسماء",famph:"اسم العائلة",nocph:"الدولة",board:"لوحة النتائج",boardsub:"إصابة / إخفاق · آخر مجموعة",res:"كارت النتائج الكامل",ressub:"إصابات كل مجموعة، يتحدث مع كل خطوة",
  col:{rk:"المركز",sh:"الرامي",last:"آخر مجموعة",tot:"المجموع",st:"الحالة",so:"فض تعادل"},
- st:{fp:"على النقطة",shoot:"يرمي",wait:"انتظار",line:"على الخط",ammo:"منطقة الذخيرة",out:"أُقصي",g:"ذهبية",s:"فضية",b:"برونزية"},
+ st:{elimNow:"أُقصي الآن",fp:"على النقطة",shoot:"يرمي",wait:"انتظار",line:"على الخط",ammo:"منطقة الذخيرة",out:"أُقصي",g:"ذهبية",s:"فضية",b:"برونزية"},
  timer:"زمن المجموعة",lg:["نقطة الرمي","منطقة الانتظار","منطقة الذخيرة","إصابة","إخفاق"],
  f:{bank:"أهداف النقطة",line:"خط الأهداف — 25م",fp:"نقطة الرمي",wait:"انتظار",ammo:"منطقة الذخيرة",size:"1.5م × 1.5م"},
  gateQ:"قبل أن تكمل: ما الذي يحدث بعد ذلك؟",right:"صحيح.",wrong:"ليس هذا. الصحيح:",go:"تابع",
@@ -508,7 +516,7 @@ en:{eyebrow:"25m Rapid Fire Pistol Men · ISSF Final · 8 series × 5 shots in 4
  scen:["New random results…","Tie decided by start number (8th–5th)","Shoot-off for 4th place","Shoot-off for bronze","Shoot-off after series 8 (gold)"],fromStart:"↺ Restart",
  names:"Finalists' names (optional)",usenames:"Use finalists' names",nameshelp:"Enter each athlete's family name by Final Start Number (1 = best qualification rank). Country code is optional. The CRO calls the family name, and it shows on the field and the scoreboard.",pasteph:"Or paste the list here, one name per line in order:\nMUELLER GER\nPETER GER\n…",fill:"Fill from list",clearn:"Clear names",famph:"Family name",nocph:"NOC",board:"Scoreboard",boardsub:"Hit / miss · last series",res:"Full results card",ressub:"Hits per series, updated at every step",
  col:{rk:"Rank",sh:"Athlete",last:"Last series",tot:"Total",st:"Status",so:"Shoot-off"},
- st:{fp:"At firing point",shoot:"Firing",wait:"Waiting",line:"At the line",ammo:"Ammunition Area",out:"Out",g:"Gold",s:"Silver",b:"Bronze"},
+ st:{elimNow:"Eliminated now",fp:"At firing point",shoot:"Firing",wait:"Waiting",line:"At the line",ammo:"Ammunition Area",out:"Out",g:"Gold",s:"Silver",b:"Bronze"},
  timer:"Series time",lg:["Firing point","Waiting area","Ammunition area","Hit","Miss"],
  f:{bank:"Targets · point",line:"Target line — 25 m",fp:"Firing point",wait:"Wait",ammo:"Ammunition Area",size:"1.5 m × 1.5 m"},
  gateQ:"Before you continue: what happens next?",right:"Correct.",wrong:"Not this one. Correct answer:",go:"Continue",
@@ -551,8 +559,10 @@ function simulate(plan,names,quick){
   const act=()=>Object.values(A).filter(a=>a.status==="active");
   const total=a=>Object.values(a.ser).reduce((x,h)=>x+cnt(h),0);
   const pm=f=>{const m={};for(let n=1;n<=8;n++)m[n]=f(n);return m};
+  let prevOut=new Set();
   function push(o){
     if(quick){steps.push(0);return}
+    const outNow=Object.values(A).filter(a=>a.status!=="active").map(a=>a.no); o.newOut=outNow.filter(n=>!prevOut.has(n)); prevOut=new Set(outNow);
     const board={},res={};
     for(let n=1;n<=8;n++){const a=A[n]; board[n]={status:a.status,place:a.place,medal:a.medal,last:a.last?a.last.slice():null,total:total(a),elimOrder:a.elimOrder};
       res[n]={ser:Object.fromEntries(Object.entries(a.ser).map(([k,h])=>[k,cnt(h)])),so:a.so.map(cnt),total:total(a),place:a.place,status:a.status};}
@@ -816,7 +826,7 @@ function renderField(animate){
   const sh=st.fire?st.fire.shooters:[];
   if(PRESL){ PRESL.setAttribute("opacity",st.present?1:0); PRESL.setAttribute("font-size",narrow?26:18); }
   if(st.present==="officials") presWho(OFFICIALS[0],OFFICIALS[1]); else presWho(null);
-  for(let n=1;n<=8;n++){const b=st.board[n]; const [x,y]=tokXY(n,st.pos[n],b); TOK[n].style.transform=`translate(${x}px,${y}px)`; TOK[n].style.opacity=b.status==="active"?1:.3; TOK[n].querySelector(".ring").setAttribute("opacity",sh.includes(n)?1:0);}
+  for(let n=1;n<=8;n++){const b=st.board[n]; const [x,y]=tokXY(n,st.pos[n],b); TOK[n].style.transform=`translate(${x}px,${y}px)`; const jo=!!(st.newOut&&st.newOut.includes(n)&&!b.medal); TOK[n].classList.toggle("justout",jo); TOK[n].style.opacity=b.status==="active"||jo?1:.3; const rg=TOK[n].querySelector(".ring"); rg.setAttribute("stroke",jo?"#FF4A42":"#FFD84D"); rg.setAttribute("opacity",sh.includes(n)||jo?1:0);}
   if(anim){cancelAnimationFrame(anim);anim=null}
   const show=showTargets;
   if(TR&&st.fire){ trainerField(); return; }
@@ -964,7 +974,7 @@ function renderBoard(){
     /* dots laid out like the 5 targets: shot 1 on the right-hand dot, shot 5 on the left */
     const dotsOf=(h,seen)=>[4,3,2,1,0].map(j=>j<seen?`<i class="${h[j]?"h":"m"}"></i>`:"<i></i>").join("");
     const dots=inAir?dotsOf(st0.fire.hits[r.n],SHOTS_SEEN):r.b.last?dotsOf(r.b.last,5):"<i></i><i></i><i></i><i></i><i></i>";
-    h+=`<tr class="${s.k==="shoot"?"shoot":""} ${r.b.status!=="active"?"out":""} ${(st0.tie||[]).includes(r.n)?"tie":""}"><td>${rk}</td><td>${SIDE[r.n]} <span class="chip" style="background:${COLORS[r.n]};color:${INK[r.n]}">${r.n}</span>${nameTag(r.n)}</td><td><span class="dots">${dots}</span></td><td class="tot">${started?r.b.total:"–"}</td><td><span class="pill ${s.k}">${esc(s.txt)}</span></td></tr>`;});
+    h+=`<tr class="${(st0.newOut||[]).includes(r.n)?"justout":""} ${s.k==="shoot"?"shoot":""} ${r.b.status!=="active"?"out":""} ${(st0.tie||[]).includes(r.n)?"tie":""}"><td>${rk}</td><td>${SIDE[r.n]} <span class="chip" style="background:${COLORS[r.n]};color:${INK[r.n]}">${r.n}</span>${nameTag(r.n)}</td><td><span class="dots">${dots}</span></td><td class="tot">${started?r.b.total:"–"}</td><td><span class="pill ${s.k}">${esc(s.txt)}</span></td></tr>`;});
   $("board").innerHTML=h+"</tbody>";
 }
 /* while the shots of a firing step are still in the air, the results card shows the scores from before that step */
@@ -981,7 +991,7 @@ function renderResults(){
   const rows=[1,2,3,4,5,6,7,8].map(n=>({n,r:st.res[n]}));
   rows.sort((x,y)=>{const ax=x.r.status==="active",ay=y.r.status==="active"; if(ax!==ay) return ax?-1:1; if(!ax) return x.r.place-y.r.place; return started?(y.r.total-x.r.total||x.n-y.n):x.n-y.n;});
   rows.forEach(({n,r},i)=>{const md=st.board[n].medal; const rk=r.status!=="active"?r.place:(started?i+1:"–");
-    h+=`<tr class="${r.status!=="active"?"out":""} ${r.status!=="active"&&!md?"elim":""} ${md?"md-"+md:""} ${(st0.tie||[]).includes(n)?"tie":""}"><td><span class="chip" style="background:${COLORS[n]};color:${INK[n]}">${n}</span>${nameTag(n)}</td>`;
+    h+=`<tr class="${r.status!=="active"?"out":""} ${r.status!=="active"&&!md?"elim":""} ${md?"md-"+md:""} ${(st0.tie||[]).includes(n)?"tie":""} ${(st0.newOut||[]).includes(n)?"justout":""}"><td><span class="chip" style="background:${COLORS[n]};color:${INK[n]}">${n}</span>${nameTag(n)}${(st0.newOut||[]).includes(n)?` <span class="pill justout">${esc(md?t().st[md]:t().st.elimNow)}</span>`:""}</td>`;
     for(let s=1;s<=8;s++) h+=`<td class="${cs===s?"cur":""}">${r.ser[s]!=null?r.ser[s]:""}</td>`;
     h+=`<td>${r.so.join(" / ")}</td><td class="tot">${Object.keys(r.ser).length?r.total:"–"}</td><td class="rk">${rk}</td></tr>`;});
   $("results").innerHTML=h+"</tbody>";
