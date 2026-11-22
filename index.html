@@ -746,7 +746,7 @@ function shotFx(b,k,hit,n){
   try{ flash.animate([{opacity:1},{opacity:0}],{duration:180,fill:"forwards"}).onfinish=()=>flash.remove(); }catch(e){ setTimeout(()=>flash.remove(),180); }
   c.style.transformBox="fill-box"; c.style.transformOrigin="center";
   try{ c.animate([{transform:"scale(1)"},{transform:"scale(1.35)"},{transform:"scale(1)"}],{duration:300,easing:"ease-out"}); }catch(e){}
-  if(SOUND) beep(hit?1250:420,.04);
+  shotSound(hit);
 }
 /* the series score report: the say of the last (red light) stage after the green light */
 function reportOf(st){ const sg=st&&st.stages; if(!sg||!st.fire) return null; const gi=sg.findIndex(x=>x.light==="green"); const last=sg[sg.length-1];
@@ -1047,7 +1047,20 @@ let TR=null, actx=null, TRID=0;
 let WAKE=null;
 async function keepAwake(on){ try{ if(on&&navigator.wakeLock&&!WAKE){ WAKE=await navigator.wakeLock.request("screen"); } else if(!on&&WAKE){ await WAKE.release(); WAKE=null; } }catch(e){WAKE=null} }
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&TR) keepAwake(true); });
-function beep(f,d){ if(!SOUND||!$("tbeep").checked) return; try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==="suspended") actx.resume(); const o=actx.createOscillator(), g=actx.createGain(); o.frequency.value=f||880; g.gain.value=.08; o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime+(d||.18)); }catch(e){} }
+function audioCtx(){ try{ if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)(); if(actx.state!=="running") actx.resume(); }catch(e){} return actx; }
+/* iPhone: let the sounds play with the ring/silent switch on silent, and unlock the audio on the first tap */
+try{ if(navigator.audioSession) navigator.audioSession.type="playback"; }catch(e){}
+function unlockAudio(){ const c=audioCtx(); if(!c) return; try{ const b=c.createBuffer(1,1,22050), s=c.createBufferSource(); s.buffer=b; s.connect(c.destination); s.start(0); }catch(e){} if(c.state==="running"){ ["pointerdown","touchend","keydown","click"].forEach(ev=>document.removeEventListener(ev,unlockAudio,true)); } }
+["pointerdown","touchend","keydown","click"].forEach(ev=>document.addEventListener(ev,unlockAudio,true));
+function tone(f,d,vol,at){ const c=audioCtx(); if(!c) return; try{ const t0=c.currentTime+(at||0), o=c.createOscillator(), g=c.createGain(); o.frequency.value=f; g.gain.setValueAtTime(vol,t0); g.gain.exponentialRampToValueAtTime(0.0001,t0+d); o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0+d+.02); }catch(e){} }
+function beep(f,d){ if(!SOUND||!$("tbeep").checked) return; tone(f||880,d||.18,.15); }
+/* simulator shot: a short "crack", then a high tick for a hit or a low tone for a miss */
+function shotSound(hit){ if(!SOUND) return; const c=audioCtx(); if(!c) return;
+  try{ const len=Math.floor(c.sampleRate*.12), buf=c.createBuffer(1,len,c.sampleRate), d=buf.getChannelData(0);
+    for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,4);
+    const s=c.createBufferSource(), f=c.createBiquadFilter(), g=c.createGain(); s.buffer=buf; f.type="highpass"; f.frequency.value=600; g.gain.value=.7;
+    s.connect(f); f.connect(g); g.connect(c.destination); s.start(); }catch(e){}
+  tone(hit?1250:420,hit?.07:.12,.22,.09); }
 function openTrainer(){ keepAwake(true); stopPlay(); $("gate").hidden=true; $("trainer").hidden=false; const id=++TRID; TR={id,k:0,left:STEPS[I].stages[0].secs,paused:false,said:false,last:performance.now(),hold:0}; beep(660,.08); renderTrainer(); trainerField(); requestAnimationFrame(()=>loopTrainer(id)); }
 function closeTrainer(){ const was=!!TR; TR=null; RES_PENDING=false; FIRING_NOW=false; renderResults(); renderBoard(); $("trainer").hidden=true; keepAwake(false); if(was&&STEPS[I]&&STEPS[I].fire) renderField(false); }
 function renderTrainer(){
