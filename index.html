@@ -1,8 +1,23 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
+/* Full results card: ranked rows; eliminated athletes shaded */
+#results tr.elim td,#results tr.elim td:first-child{background:color-mix(in srgb, var(--muted) 16%, var(--panel)); color:var(--muted)}
+#results tr.elim .chip{opacity:.55}
+#results tr.md-g td,#results tr.md-g td:first-child{background:color-mix(in srgb, #C9A227 16%, var(--panel))}
+#results tr.md-s td,#results tr.md-s td:first-child{background:color-mix(in srgb, #8E99A6 18%, var(--panel))}
+#results tr.md-b td,#results tr.md-b td:first-child{background:color-mix(in srgb, #B57A44 16%, var(--panel))}
+#results tr.md-s td,#results tr.md-b td{color:var(--ink)}
+#results td.rk{font-weight:700}
+/* tie for the lowest place: the tied athletes' lines flash */
+@keyframes tieflash{0%,100%{background:var(--panel)}50%{background:color-mix(in srgb, #F5A623 55%, var(--panel))}}
+#results tr.tie td,#results tr.tie td:first-child,#board tr.tie td{animation:tieflash 1s ease-in-out infinite; color:var(--ink)}
+#results tr.tie td:first-child,#board tr.tie td:first-child{box-shadow:inset 4px 0 0 #F5A623}
+body[dir="rtl"] #results tr.tie td:first-child,body[dir="rtl"] #board tr.tie td:first-child{box-shadow:inset -4px 0 0 #F5A623}
+@media (prefers-reduced-motion:reduce){#results tr.tie td,#board tr.tie td{animation:none; background:color-mix(in srgb, #F5A623 35%, var(--panel))}}
+</style>
+</head><body>
+<title>25m Rapid Fire Pistol Men Final Simulator</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+
 <meta name="theme-color" content="#1F3A68">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,7 +29,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>RFPM Final Simulator</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@600;700&display=swap">
@@ -254,8 +269,9 @@ input[type="checkbox"]{width:20px; height:20px; accent-color:var(--accent)}
 }
 </style>
 
-</head>
-<body>
+
+<script>document.documentElement.lang="ar";document.documentElement.dir="rtl";</script>
+
 <div class="wrap">
   <header class="hdr">
     <div>
@@ -334,6 +350,21 @@ body[dir="rtl"] .resrow .boardcard{order:0}
   .main .resrow{order:3; flex-direction:column}
   .resrow .boardcard{order:2 !important}
   .resrow .rescard .tw,.resrow .boardcard .tw{overflow-x:auto}
+}
+</style>
+<style>
+/* ===== save for offline (mobile) ===== */
+#savehelp{position:fixed; inset:0; z-index:100; background:rgba(0,0,0,.45); display:grid; place-items:center; padding:16px}
+#savehelp .shbox{background:var(--panel); color:var(--ink); border-radius:14px; padding:18px; max-width:440px; width:100%; box-shadow:0 10px 40px rgba(0,0,0,.3); max-height:90vh; overflow:auto}
+#savehelp h3{margin:0 0 8px; font-size:18px}
+#savehelp ol{margin:6px 0 10px; padding-inline-start:22px; line-height:1.7}
+#savehelp .shnote{font-size:13px; color:var(--muted)}
+#savehelp .shurl{font-family:var(--f-mono); font-size:12.5px; background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:8px; overflow-wrap:anywhere; user-select:all; -webkit-user-select:all}
+#savehelp .shbtns{display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap}
+#savehelp .btn{min-height:44px}
+@media (max-width:640px){
+  .hdr-side .row{flex-wrap:wrap}
+  #dlbtn{order:-1; flex:1 0 100%; min-height:50px; font-size:16px; font-weight:700; background:var(--accent); color:#fff; border-color:var(--accent)}
 }
 </style>
   <section id="view-sim" class="col">
@@ -458,7 +489,7 @@ ar:{eyebrow:"المسدس السريع 25م رجال · نهائي ISSF · 8 م�
  scen:["سيناريو نتائج جديد…","تعادل يُحسم برقم البداية (8–5)","رمي فض تعادل على المركز الرابع","رمي فض تعادل على البرونزية","رمي فض تعادل بعد المجموعة 8 (الذهبية)"],fromStart:"↺ إعادة من البداية",
  names:"أسماء المتأهلين (اختياري)",usenames:"استخدام أسماء المتأهلين",nameshelp:"اكتب اسم العائلة لكل رامٍ حسب رقم البداية في النهائي (1 = الأعلى في التأهيل). الدولة اختيارية. رئيس الميدان ينادي اسم العائلة، والاسم يظهر في الملعب ولوحة النتائج.",pasteph:"أو الصق القائمة هنا، اسم في كل سطر بالترتيب:\nMUELLER GER\nPETER GER\n…",fill:"تعبئة من القائمة",clearn:"مسح الأسماء",famph:"اسم العائلة",nocph:"الدولة",board:"لوحة النتائج",boardsub:"إصابة / إخفاق · آخر مجموعة",res:"كارت النتائج الكامل",ressub:"إصابات كل مجموعة، يتحدث مع كل خطوة",
  col:{rk:"المركز",sh:"الرامي",last:"آخر مجموعة",tot:"المجموع",st:"الحالة",so:"فض تعادل"},
- st:{fp:"على النقطة",shoot:"يرمي",wait:"انتظار",ammo:"منطقة الذخيرة",out:"أُقصي",g:"ذهبية",s:"فضية",b:"برونزية"},
+ st:{fp:"على النقطة",shoot:"يرمي",wait:"انتظار",line:"على الخط",ammo:"منطقة الذخيرة",out:"أُقصي",g:"ذهبية",s:"فضية",b:"برونزية"},
  timer:"زمن المجموعة",lg:["نقطة الرمي","منطقة الانتظار","منطقة الذخيرة","إصابة","إخفاق"],
  f:{bank:"أهداف النقطة",line:"خط الأهداف — 25م",fp:"نقطة الرمي",wait:"انتظار",ammo:"منطقة الذخيرة",size:"1.5م × 1.5م"},
  gateQ:"قبل أن تكمل: ما الذي يحدث بعد ذلك؟",right:"صحيح.",wrong:"ليس هذا. الصحيح:",go:"تابع",
@@ -477,7 +508,7 @@ en:{eyebrow:"25m Rapid Fire Pistol Men · ISSF Final · 8 series × 5 shots in 4
  scen:["New random results…","Tie decided by start number (8th–5th)","Shoot-off for 4th place","Shoot-off for bronze","Shoot-off after series 8 (gold)"],fromStart:"↺ Restart",
  names:"Finalists' names (optional)",usenames:"Use finalists' names",nameshelp:"Enter each athlete's family name by Final Start Number (1 = best qualification rank). Country code is optional. The CRO calls the family name, and it shows on the field and the scoreboard.",pasteph:"Or paste the list here, one name per line in order:\nMUELLER GER\nPETER GER\n…",fill:"Fill from list",clearn:"Clear names",famph:"Family name",nocph:"NOC",board:"Scoreboard",boardsub:"Hit / miss · last series",res:"Full results card",ressub:"Hits per series, updated at every step",
  col:{rk:"Rank",sh:"Athlete",last:"Last series",tot:"Total",st:"Status",so:"Shoot-off"},
- st:{fp:"At firing point",shoot:"Firing",wait:"Waiting",ammo:"Ammunition Area",out:"Out",g:"Gold",s:"Silver",b:"Bronze"},
+ st:{fp:"At firing point",shoot:"Firing",wait:"Waiting",line:"At the line",ammo:"Ammunition Area",out:"Out",g:"Gold",s:"Silver",b:"Bronze"},
  timer:"Series time",lg:["Firing point","Waiting area","Ammunition area","Hit","Miss"],
  f:{bank:"Targets · point",line:"Target line — 25 m",fp:"Firing point",wait:"Wait",ammo:"Ammunition Area",size:"1.5 m × 1.5 m"},
  gateQ:"Before you continue: what happens next?",right:"Correct.",wrong:"Not this one. Correct answer:",go:"Continue",
@@ -543,17 +574,29 @@ function simulate(plan,names,quick){
 
   // ---- entry ----
   const sightGet=n=>plan.hits[n][0];
-  push({ph:0,tag:BEFORE,title:{ar:"النداء إلى الخط وتقديم الرماة",en:"Call to the line and introductions"},
-    desc:{ar:"قبل البداية بحوالي 11 دقيقة يُنادى الرماة واحداً واحداً ويُقدَّمون عند دخول منطقة اللعب، ويبقون مواجهين للجمهور حتى أمر TAKE YOUR POSITIONS. لكل نقطة رمي منطقة ذخيرة خلفها فيها الأربعة المخصصون لها.",en:"About 11 minutes before the start, athletes are called one by one and introduced as they enter the FOP. They keep facing the audience until TAKE YOUR POSITIONS. Each firing point has its Ammunition Area behind it for its four athletes."},
-    ref:"6.17.4 c, g",pos:pm(()=>"ammo"),stages:[{lbl:{ar:"التقديم",en:"Introductions"},secs:10,say:null,hint:{ar:"المعلق يقدّم الرماة.",en:"The Announcer introduces the athletes."}}],cmds:[]});
-  const typ=(grp,wait,title,desc,ref)=>{const stg=[{lbl:{ar:"اتخاذ المواقع",en:"Take positions"},secs:wait,say:"TAKE YOUR POSITIONS",hint:{ar:"أمر اتخاذ المواقع.",en:"Command to take positions."}}];
+  {const stg=[{lbl:{ar:"النداء إلى الخط",en:"Call to the line"},secs:5,say:"ATHLETES TO THE LINE",hint:{ar:"قبل البداية بحوالي 11 دقيقة.",en:"About 11 minutes before the start."}}];
+   push({ph:0,tag:BEFORE,title:{ar:"الرماة إلى الخط",en:"Athletes to the line"},
+    desc:{ar:"قبل البداية بحوالي 11 دقيقة ينادي رئيس الميدان ATHLETES TO THE LINE. يدخل الرماة الثمانية منطقة اللعب ويقفون أمام مناطق الانتظار مواجهين للجمهور: {1} و{5} عند A، و{2} و{6} عند B، و{3} و{7} عند C، و{4} و{8} عند D.",
+          en:"About 11 minutes before the start the CRO calls ATHLETES TO THE LINE. The 8 finalists enter the Field of Play and line up in front of the Waiting Areas, facing the audience: {1} and {5} at A, {2} and {6} at B, {3} and {7} at C, {4} and {8} at D."},
+    ref:"6.17.4 c, g",pos:pm(()=>"line"),stages:stg,cmds:cmdsFrom(stg)});}
+  push({ph:0,tag:BEFORE,title:{ar:"تقديم الرماة الثمانية",en:"Presentation of the 8 athletes"},
+    desc:{ar:"يقدّم المعلق الرماة الثمانية واحداً واحداً حسب رقم البداية من 1 إلى 8. يتقدم كل رامٍ خطوة عند ذكر اسمه ويحيي الجمهور، ويبقون على الخط مواجهين للجمهور. بعد ذلك يقدّم المعلق عضو لجنة الحكام المسؤول ثم رئيس الميدان. لكل نقطة رمي منطقة ذخيرة خلفها فيها الأربعة المخصصون لها.",
+          en:"The Announcer presents the 8 athletes one by one, by start number from 1 to 8. Each athlete steps forward when called and greets the audience, and they stay at the line facing the audience. Then the Announcer presents the Jury Member in Charge and the Chief Range Officer. Each firing point has its Ammunition Area behind it for its four athletes."},
+    ref:"6.17.4 c, g",pos:pm(()=>"line"),present:"athletes",stages:[{lbl:{ar:"التقديم",en:"Presentation"},secs:40,say:null,hint:{ar:"المعلق يقدّم الرماة من 1 إلى 8.",en:"The Announcer presents the athletes from 1 to 8."}}],cmds:[]});
+  push({ph:0,tag:BEFORE,title:{ar:"تقديم عضو لجنة الحكام المسؤول ورئيس الميدان",en:"Presentation of the Jury Member in Charge and the CRO"},
+    desc:{ar:"بعد تقديم الرماة الثمانية يقدّم المعلق عضو لجنة الحكام المسؤول، ثم رئيس الميدان (CRO). يبقى الرماة على الخط مواجهين للجمهور. بعد تقديم رئيس الميدان يأمر: TAKE YOUR POSITIONS.",
+          en:"After the 8 athletes, the Announcer presents the Jury Member in Charge, then the Chief Range Officer (CRO). The athletes stay at the line facing the audience. Once presented, the CRO commands TAKE YOUR POSITIONS."},
+    ref:"6.17.4 c",pos:pm(()=>"line"),present:"officials",
+    stages:[{lbl:{ar:"عضو لجنة الحكام المسؤول",en:"Jury Member in Charge"},secs:10,say:null,hint:{ar:"المعلق يقدّم عضو لجنة الحكام المسؤول.",en:"The Announcer presents the Jury Member in Charge."}},
+            {lbl:{ar:"رئيس الميدان",en:"Chief Range Officer"},secs:10,say:null,hint:{ar:"المعلق يقدّم رئيس الميدان، ثم يأمر رئيس الميدان: TAKE YOUR POSITIONS.",en:"The Announcer presents the CRO; the CRO then commands TAKE YOUR POSITIONS."}}],cmds:[]});
+  const typ=(grp,wait,title,desc,ref,say)=>{const stg=[{lbl:{ar:"اتخاذ المواقع",en:"Take positions"},secs:wait,say:say||"TAKE YOUR POSITIONS",hint:{ar:"أمر اتخاذ المواقع.",en:"Command to take positions."}}];
     push({ph:0,tag:BEFORE,title,desc,ref,pos:pm(n=>grp.includes(n)?"fp":"ammo"),stages:stg,cmds:cmdsFrom(stg)});};
   const prep=(grp,wait)=>{const la=grp.join("، "), le=grp.join(", ");const stg=[
       {lbl:{ar:"بدء الإعداد",en:"Preparation starts"},secs:wait,say:"PREPARATION BEGINS NOW",hint:{ar:wait+" ثانية بعد اتخاذ المواقع.",en:wait+" seconds after taking positions."}},
       {lbl:{ar:"الإعداد",en:"Preparation"},secs:60,say:"END OF PREPARATION",hint:{ar:"دقيقة إعداد. تمارين التصويب ورفع الذراع والرمي الجاف على نقطة الرمي مسموحة الآن فقط.",en:"One minute. Aiming exercises, arm lifts and dry firing at the firing point are allowed only now."}},
       {lbl:{ar:"التعمير",en:"Loading"},secs:2,say:"FOR THE SIGHTING SERIES … LOAD",hint:{ar:"مباشرة بعد انتهاء الإعداد.",en:"Right after the end of preparation."}}];
     push({ph:0,tag:BEFORE,title:{ar:"الإعداد ثم التعمير لمجموعة الاختبار · "+la,en:"Preparation, then loading for sighting · "+le},
-      desc:{ar:"دقيقة إعداد للرماة "+la+". تمارين التصويب ورفع الذراع والرمي الجاف على نقطة الرمي مسموحة في وقت الإعداد فقط. ثم التعمير بالخزنة الواحدة والطلقات الخمس الموجودة على النقطة.",en:"One minute of preparation for athletes "+le+". Aiming exercises, arm lifts and dry firing at the firing point are allowed only during preparation. Then they load the one magazine and five cartridges kept at the firing point."},
+      desc:{ar:"دقيقة إعداد للرماة "+la+". تمارين التصويب ورفع الذراع والرمي الجاف على نقطة الرمي مسموحة في وقت الإعداد فقط. بعد انتهاء الإعداد مباشرة يأتي أمر التعمير لمجموعة الاختبار، فيعمّرون الخزنة الواحدة بالطلقات الخمس الموجودة على النقطة.",en:"One minute of preparation for athletes "+le+". Aiming exercises, arm lifts and dry firing at the firing point are allowed only during preparation. Right after the end of preparation comes the loading command for the sighting series, and they load the one magazine with the five cartridges kept at the firing point."},
       ref:"6.17.4 f, h, q",pos:pm(n=>grp.includes(n)?"fp":"ammo"),stages:stg,cmds:cmdsFrom(stg)});};
   const sight=(pair,grp,first)=>{
     pair.forEach(n=>{A[n].last=sightGet(n)});
@@ -567,11 +610,11 @@ function simulate(plan,names,quick){
       ref:"6.17.4 h, o",pos:pm(n=>grp.includes(n)?"fp":"ammo"),fire:{shooters:pair,hits:Object.fromEntries(pair.map(n=>[n,sightGet(n)])),kind:"sight"},stages:stg,cmds:cmdsFrom(stg)});
   };
   typ([1,2,3,4],5,{ar:"الرماة 1، 2، 3، 4 على نقاط الرمي، و5، 6، 7، 8 في مناطق الذخيرة",en:"Athletes 1, 2, 3, 4 to the firing points, 5, 6, 7, 8 to the Ammunition Areas"},
-    {ar:"{1} و{2} معاً على النقطة 1 (يسار A ويمين B)، و{3} و{4} على النقطة 2 (C وD). على كل نقطة خزنة واحدة و5 طلقات لمجموعة الاختبار فقط.",en:"{1} and {2} together on point 1 (left A, right B), {3} and {4} on point 2 (C and D). Each point holds one magazine and 5 cartridges for the sighting series only."},"6.17.4 b, f, g");
+    {ar:"بعد تقديمه يأمر رئيس الميدان TAKE YOUR POSITIONS. في هذه اللحظة يتخذ الرماة {1} و{2} و{3} و{4} مواقعهم على نقاط الرمي، ويتراجع {5} و{6} و{7} و{8} إلى منطقة الذخيرة خلف نقطتهم. {1} و{2} معاً على النقطة 1 (يسار A ويمين B)، و{3} و{4} على النقطة 2 (C وD). على كل نقطة خزنة واحدة و5 طلقات لمجموعة الاختبار فقط.",en:"Once presented, the CRO commands TAKE YOUR POSITIONS. At this moment athletes {1}, {2}, {3} and {4} take their positions at the firing points, and {5}, {6}, {7} and {8} step back to the Ammunition Area behind their point. {1} and {2} together on point 1 (left A, right B), {3} and {4} on point 2 (C and D). Each point holds one magazine and 5 cartridges for the sighting series only."},"6.17.4 b, f, g");
   prep([1,2,3,4],10);
   sight([1,3],[1,2,3,4],true); sight([2,4],[1,2,3,4],false);
   typ([5,6,7,8],5,{ar:"1، 2، 3، 4 إلى منطقة الذخيرة، و5، 6، 7، 8 على نقاط الرمي",en:"1, 2, 3, 4 to the Ammunition Area, 5, 6, 7, 8 to the firing points"},
-    {ar:"انتهى الأربعة من الاختبار فيعودون إلى منطقة الذخيرة ويعمّرون حتى خزنتين. لا يوجد أمر تعمير بعد ذلك في النهائي. يتقدّم {5} و{6} إلى النقطة 1، و{7} و{8} إلى النقطة 2.",en:"The four have finished sighting: they return to the Ammunition Area and may load up to two magazines. There is no further LOAD command in the Final. {5} and {6} go to point 1, {7} and {8} to point 2."},"6.17.4 h");
+    {ar:"بعد أن ينهي {1} و{2} و{3} و{4} مجموعة الاختبار ينادي رئيس الميدان الرماة 5 و6 و7 و8 لاتخاذ مواقعهم. يعود الأربعة إلى منطقة الذخيرة ويعمّرون حتى خزنتين. لا يوجد أمر تعمير بعد ذلك في النهائي. يتقدّم {5} و{6} إلى النقطة 1، و{7} و{8} إلى النقطة 2. يبدأ الإعداد بعد 20 ثانية.",en:"When {1}, {2}, {3} and {4} have finished sighting, the CRO calls athletes 5, 6, 7 and 8 to take their positions. The four return to the Ammunition Area and may load up to two magazines. There is no further LOAD command in the Final. {5} and {6} go to point 1, {7} and {8} to point 2. Preparation begins 20 seconds later."},"6.17.4 h","ATHLETES NO. 5, 6, 7 & 8, TAKE YOUR POSITIONS");
   prep([5,6,7,8],20);
   sight([5,7],[5,6,7,8],true); sight([6,8],[5,6,7,8],false);
   {const stg=[{lbl:{ar:"اتخاذ مواقع المباراة",en:"Match positions"},secs:20,say:null,hint:{ar:"بعد 20 ثانية يُنادى أول ثنائي.",en:"After 20 seconds the first pair is called."}}];
@@ -603,26 +646,27 @@ function simulate(plan,names,quick){
   function rankLine(){return act().sort((x,y)=>total(y)-total(x)||x.no-y.no).map(a=>`${a.no}: ${total(a)}`).join(" · ")}
   function results(s){
     const TARGET={3:6,4:5,5:4,6:3,7:2,8:1};
-    const notes={ar:[],en:[]}; const rl=rankLine();
+    const notes={ar:[],en:[]}; const rl=rankLine(); const tieSet=new Set();
     if(s>=3){
       while(act().length>TARGET[s]){
         const AA=act().sort((x,y)=>total(x)-total(y)||y.no-x.no); const low=total(AA[0]); const tied=AA.filter(a=>total(a)===low); const need=AA.length-TARGET[s];
         if(tied.length<=need){tied.forEach(a=>{const p=elim(a.no);notes.ar.push(`أُقصي {${a.no}} (المركز ${p}).`);notes.en.push(`{${a.no}} is out (place ${p}).`);});continue;}
+        if(tied.length>need) tied.forEach(a=>tieSet.add(a.no));
         if(s<=5){tied.sort((x,y)=>y.no-x.no).slice(0,need).forEach(a=>{const p=elim(a.no);events.push({t:"t85",s});notes.ar.push(`تعادل عند ${low} حُسم برقم البداية: أُقصي {${a.no}} (المركز ${p}).`);notes.en.push(`Tie on ${low} decided by start number: {${a.no}} is out (place ${p}).`);});continue;}
         const pl=AA.length===2?1:AA.length; events.push({t:"so",place:pl,s});
         notes.ar.push(`تعادل عند ${low} بين ${tied.map(a=>"{"+a.no+"}").join(" و")} على ${PLACE[pl]?.ar||"المركز "+pl}: رمي فض تعادل.`);
         notes.en.push(`Tie on ${low} between ${tied.map(a=>"{"+a.no+"}").join(" and ")} for ${PLACE[pl]?.en||pl+"th"}: shoot-off.`);
-        pushResults(s,notes,true,rl);
+        pushResults(s,notes,true,rl,[...tieSet]);
         shootoff(s,tied.map(a=>a.no),need,pl); return;
       }
     }
-    pushResults(s,notes,false,rl); after(s);
+    pushResults(s,notes,false,rl,[...tieSet]); after(s);
   }
-  function pushResults(s,notes,so,rl){
+  function pushResults(s,notes,so,rl,tie){
     const stg=[{lbl:{ar:"توقف وتعليق",en:"Pause and commentary"},secs:18,say:null,hint:{ar:"توقف 15–20 ثانية يعلّق فيه المعلق على الترتيب والإقصاء.",en:"15–20 second pause; the Announcer comments on the ranking and eliminations."}}];
     push({ph:s<=3?1:2,tag:{ar:"نتيجة المجموعة "+s,en:"Series "+s+" result"},title:{ar:`انتهت المجموعة ${s}`+(notes.ar.length?(so?": تعادل":": إقصاء"):""),en:`End of series ${s}`+(notes.en.length?(so?": tie":": elimination"):"")},
-      desc:{ar:`الترتيب: ${rl}. `+(notes.ar.join(" ")||(s<3?"لا إقصاء قبل نهاية المجموعة الثالثة.":"")),en:`Ranking: ${rl}. `+(notes.en.join(" ")||(s<3?"No elimination before the end of series 3.":""))},
-      ref:"6.17.4 i, j, k",pos:pm(()=>"ammo"),stages:stg,cmds:[]});
+      desc:{ar:(notes.ar.join(" ")||(s<3?"لا إقصاء قبل نهاية المجموعة الثالثة.":"")),en:(notes.en.join(" ")||(s<3?"No elimination before the end of series 3.":""))},
+      ref:"6.17.4 i, j, k",pos:pm(()=>"ammo"),tie:tie&&tie.length?tie:null,stages:stg,cmds:[]});
   }
   function after(s){ if(s>=8){finalStep();} else series(s+1); }
   function shootoff(s,tied,need,pl){
@@ -632,7 +676,7 @@ function simulate(plan,names,quick){
       const stg=fireStages([n],()=>h,20,{ar:"رمي فض التعادل",en:"Shoot-off"});
       push({ph:2,tag:{ar:"رمي فض التعادل",en:"Shoot-off"},title:{ar:`رمي فض التعادل: الرامي ${n}`,en:`Shoot-off: athlete ${n}`},
         desc:{ar:`رمي فض التعادل على ${PLACE[pl]?.ar||"المركز "+pl}. يرمي كل رامٍ منفرداً بدءاً بأقل رقم بداية. إصابات فض التعادل لا تُضاف إلى المجموع.`,en:`Shoot-off for ${PLACE[pl]?.en||pl+"th"}. Each athlete fires separately, starting with the lowest start number. Shoot-off hits are not added to the total.`},
-        ref:"6.17.4 k",pos:pm(m=>m===n?"fp":m===order[i+1]?"wait":"ammo"),fire:{shooters:[n],hits:{[n]:h},kind:"so"},stages:stg,cmds:cmdsFrom(stg)});
+        ref:"6.17.4 k",pos:pm(m=>m===n?"fp":m===order[i+1]?"wait":"ammo"),fire:{shooters:[n],hits:{[n]:h},kind:"so"},tie:order.slice(),stages:stg,cmds:cmdsFrom(stg)});
     });
     const sc=n=>cnt(A[n].so[A[n].so.length-1]);
     const sorted=order.slice().sort((x,y)=>sc(x)-sc(y));
@@ -642,13 +686,13 @@ function simulate(plan,names,quick){
     const rem=need-below.length;
     if(rem>0&&at.length>rem){
       notes.ar.push("ما زال التعادل قائماً: رمي فض تعادل آخر."); notes.en.push("Still tied: another shoot-off series.");
-      pushSO(notes); shootoff(s,at,rem,pl); return;
+      pushSO(notes,at); shootoff(s,at,rem,pl); return;
     }
     at.slice(0,rem).forEach(n=>{const p=elim(n);notes.ar.push(`{${n}} في المركز ${p}.`);notes.en.push(`{${n}} takes place ${p}.`);});
-    pushSO(notes); after(s);
+    pushSO(notes,order); after(s);
   }
-  function pushSO(notes){
-    push({ph:2,tag:{ar:"رمي فض التعادل",en:"Shoot-off"},title:{ar:"نتيجة رمي فض التعادل",en:"Shoot-off result"},desc:{ar:notes.ar.join(" "),en:notes.en.join(" ")},ref:"6.17.4 k",pos:pm(()=>"ammo"),
+  function pushSO(notes,tie){
+    push({ph:2,tag:{ar:"رمي فض التعادل",en:"Shoot-off"},title:{ar:"نتيجة رمي فض التعادل",en:"Shoot-off result"},desc:{ar:notes.ar.join(" "),en:notes.en.join(" ")},ref:"6.17.4 k",pos:pm(()=>"ammo"),tie:tie?tie.slice():null,
       stages:[{lbl:{ar:"إعلان النتيجة",en:"Result"},secs:8,say:null,hint:{ar:"المعلق يعلن نتيجة فض التعادل.",en:"The Announcer gives the shoot-off result."}}],cmds:[]});
   }
   function finalStep(){
@@ -680,9 +724,41 @@ const el=(tag,at,p,tx)=>{const e=document.createElementNS(NS,tag);for(const k in
 const FP={A:[252,262],B:[348,262],C:[652,262],D:[748,262]};
 const WAIT={A:[264,382],B:[336,382],C:[664,382],D:[736,382]};
 const AMMOX={A:140,B:380,C:620,D:860};
-let TOK={}, TGT={1:[],2:[]}, BANKR={}, LBL={};
+let RPTL={1:null,2:null}, PRESL=null, PRESW=null, PRESW2=null;
+/* who is being presented, shown under PRESENTATION */
+const OFFICIALS=["JURY MEMBER IN CHARGE","CHIEF RANGE OFFICER"];
+function presWho(a,b){ if(!PRESW) return; const fs=($("field").getBoundingClientRect().width||1000)<600?14:13;
+  [[PRESW,a],[PRESW2,b]].forEach(([e,tx])=>{ e.textContent=tx||""; e.setAttribute("opacity",tx?1:0); e.setAttribute("font-size",fs); });
+  if(PRESW2) PRESW2.setAttribute("y",fs>13?314:312); }
+const athWho=n=>n+" · "+(hasName(n)?NAMES[n-1].toUpperCase():"ATHLETE "+n);
+let TOK={}, TGT={1:[],2:[]}, BANKR={}, LBL={}, CMDG=null, CMDT=null, HOLE={1:[],2:[]}, FXL=null, FXDONE={1:0,2:0};
+/* shot animation: tracer from the athlete to the target, impact burst, target pop, shot hole */
+const HOLEPOS=[[-3,2],[2,-3],[3,3],[-2,-2],[1,1]], MISSPOS=[[-8,6],[7,-7],[8,6],[-7,-7],[0,9]];
+function shotFx(b,k,hit,n){
+  const c=TGT[b][k]; if(!c||!FXL) return; const cx=+c.getAttribute("cx"), cy=+c.getAttribute("cy"), r=+c.getAttribute("r");
+  const col=hit?"#3BE07A":"#FF5A5A";
+  if(n&&TOK[n]){ const m=(TOK[n].style.transform||"").match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/);
+    if(m){ const ln=el("line",{x1:+m[1],y1:+m[2]-20,x2:cx,y2:cy,stroke:"#FFE9A8","stroke-width":2.5,"stroke-linecap":"round",opacity:.9},FXL);
+      try{ ln.animate([{opacity:.95},{opacity:0}],{duration:260,easing:"ease-out",fill:"forwards"}).onfinish=()=>ln.remove(); }catch(e){ setTimeout(()=>ln.remove(),260); } } }
+  const ring=el("circle",{cx,cy,r,fill:"none",stroke:col,"stroke-width":3},FXL); ring.style.transformBox="fill-box"; ring.style.transformOrigin="center";
+  try{ ring.animate([{transform:"scale(1)",opacity:1},{transform:"scale(2.3)",opacity:0}],{duration:480,easing:"ease-out",fill:"forwards"}).onfinish=()=>ring.remove(); }catch(e){ setTimeout(()=>ring.remove(),480); }
+  const flash=el("circle",{cx,cy,r:r*.55,fill:"#fff"},FXL);
+  try{ flash.animate([{opacity:1},{opacity:0}],{duration:180,fill:"forwards"}).onfinish=()=>flash.remove(); }catch(e){ setTimeout(()=>flash.remove(),180); }
+  c.style.transformBox="fill-box"; c.style.transformOrigin="center";
+  try{ c.animate([{transform:"scale(1)"},{transform:"scale(1.35)"},{transform:"scale(1)"}],{duration:300,easing:"ease-out"}); }catch(e){}
+  if(SOUND) beep(hit?1250:420,.04);
+}
+/* the series score report: the say of the last (red light) stage after the green light */
+function reportOf(st){ const sg=st&&st.stages; if(!sg||!st.fire) return null; const gi=sg.findIndex(x=>x.light==="green"); const last=sg[sg.length-1];
+  return gi>=0&&sg.length-1>gi&&last.say?last.say:null; }
+/* show the announced hits under each target bank (null clears) */
+function fieldReport(st){ [1,2].forEach(b=>{ const e=RPTL[b]; if(!e) return; e.textContent=""; e.setAttribute("opacity",0); });
+  const rp=st&&reportOf(st); if(!rp) return; const sh=st.fire.shooters; const parts=rp.split(/\.\s+/);
+  sh.forEach((n,i)=>{ const b=BANK[SIDE[n]]; const e=RPTL[b]; if(!e||!parts[i]) return; let tx=parts[i].replace(/\.$/,""); if(tx.length>26) tx=tx.replace(/^.*?(\s–\s)/,n+"$1"); e.textContent=tx; e.setAttribute("opacity",1); }); }
+/* command shown on the field between the two target banks */
+function fieldCmd(txt){ if(!CMDG) return; CMDT.textContent=txt||""; CMDG.setAttribute("opacity",txt?1:0); }
 function drawField(){
-  const s=$("field"); s.innerHTML=""; TOK={}; TGT={1:[],2:[]}; LBL={};
+  const s=$("field"); s.innerHTML=""; TOK={}; TGT={1:[],2:[]}; HOLE={1:[],2:[]}; FXDONE={1:0,2:0}; LBL={};
   el("rect",{x:0,y:0,width:1000,height:560,rx:12,fill:"var(--field)"},s);
   el("rect",{x:0,y:110,width:1000,height:22,fill:"var(--field2)"},s);
   LBL.line=el("text",{x:500,y:125,"text-anchor":"middle","font-size":12,fill:"#fff",opacity:.75},s,"");
@@ -690,6 +766,8 @@ function drawField(){
     LBL["bank"+b]=el("text",{x:cx,y:28,"text-anchor":"middle","font-size":13,"font-weight":700,fill:"#fff"},s,"");
     BANKR[b]=el("rect",{x:cx-92,y:38,width:184,height:46,rx:8,fill:"#0c1220",stroke:"transparent","stroke-width":3},s);
     for(let k=0;k<5;k++){const c=el("circle",{cx:cx-68+k*34,cy:61,r:13,fill:"var(--target)",stroke:"#000","stroke-width":1.5},s); TGT[b].push(c);}
+    RPTL[b]=el("text",{x:cx,y:103,"text-anchor":"middle","font-size":14,"font-weight":800,fill:"#FFD84D",stroke:"#14284a","stroke-width":3,"paint-order":"stroke",opacity:0},s,"");
+    for(let k=0;k<5;k++){HOLE[b].push(el("circle",{cx:cx-68+k*34,cy:61,r:2.6,fill:"#0c1220",opacity:0,"pointer-events":"none"},s));}
     el("rect",{x:cx-80,y:180,width:160,height:150,rx:4,fill:"var(--fp)",stroke:"#fff","stroke-width":1.5},s);
     LBL["fp"+b]=el("text",{x:cx,y:204,"text-anchor":"middle","font-size":14,"font-weight":700,fill:"#fff"},s,"");
     LBL["size"+b]=el("text",{x:cx,y:320,"text-anchor":"middle","font-size":11,fill:"#fff",opacity:.7},s,"");
@@ -701,6 +779,12 @@ function drawField(){
     const ax=AMMOX[sd]; el("rect",{x:ax-108,y:440,width:216,height:92,rx:8,fill:"var(--ammo)"},s);
     LBL["a"+sd]=el("text",{x:ax,y:460,"text-anchor":"middle","font-size":12,"font-weight":700,fill:"var(--ammo-ink)"},s,"");
   });
+  PRESL=el("text",{x:500,y:262,"text-anchor":"middle","font-size":18,"font-weight":800,fill:"#fff","letter-spacing":1,opacity:0},s,"PRESENTATION");
+  PRESW=el("text",{x:500,y:292,"text-anchor":"middle","font-size":13,"font-weight":700,fill:"#FFD84D",opacity:0},s,"");
+  PRESW2=el("text",{x:500,y:312,"text-anchor":"middle","font-size":13,"font-weight":700,fill:"#FFD84D",opacity:0},s,"");
+  CMDG=el("g",{opacity:0},s);
+  el("rect",{x:408,y:42,width:184,height:38,rx:8,fill:"#0c1220",stroke:"#FFD84D","stroke-width":2},CMDG);
+  CMDT=el("text",{x:500,y:68,"text-anchor":"middle","font-size":20,"font-weight":800,fill:"#FFD84D","letter-spacing":1,"font-family":"ui-monospace, Menlo, monospace"},CMDG,"");
   for(let n=1;n<=8;n++){
     const g=el("g",{class:"tok"},s);
     el("circle",{r:23,fill:"none",stroke:"#FFD84D","stroke-width":3,opacity:0,class:"ring"},g);
@@ -709,14 +793,16 @@ function drawField(){
     el("text",{"text-anchor":"middle",y:36,"font-size":11,"font-weight":700,fill:"#fff",stroke:"#14284a","stroke-width":3,"paint-order":"stroke",class:"tname"},g,"");
     g.style.transition="none"; TOK[n]=g;
   }
+  FXL=el("g",{"pointer-events":"none"},s);
 }
 function tokXY(n,zone,b){
   const sd=SIDE[n];
   if(zone==="fp") return FP[sd];
   if(zone==="wait") return WAIT[sd];
+  if(zone==="line"){ const cx={A:200,B:400,C:600,D:800}[sd]; const narrow=($("field").getBoundingClientRect().width||1000)<600; const d=narrow?27:20; return [cx+(n<=4?-d:d),422]; }
   const ax=AMMOX[sd]; return [ax+(n<=4?-36:36),496];
 }
-let anim=null; const ANIM={t0:0,loop:null,pausedAt:0};
+let anim=null; const ANIM={t0:0,loop:null,pausedAt:0,wait:false,tok:0,hooks:null,safety:null};
 function renderField(animate){
   const st=STEPS[I]; const tt=t();
   const W=$("field").getBoundingClientRect().width||1000; const narrow=W<600; const k=narrow?Math.min(2.2,560/W*1.25):1; const kS=narrow?Math.min(1.6,k):1;
@@ -728,27 +814,97 @@ function renderField(animate){
   [1,2].forEach(b=>TGT[b].forEach(c=>c.setAttribute("r",narrow?15:13)));
   for(let n=1;n<=8;n++){ const tn=TOK[n].querySelector(".tname"); const nmv=hasName(n)?NAMES[n-1]:""; tn.textContent=nmv.length>11?nmv.slice(0,10)+"…":nmv; tn.setAttribute("font-size",narrow?20:11.5); tn.setAttribute("y",narrow?46:35); }
   const sh=st.fire?st.fire.shooters:[];
+  if(PRESL){ PRESL.setAttribute("opacity",st.present?1:0); PRESL.setAttribute("font-size",narrow?26:18); }
+  if(st.present==="officials") presWho(OFFICIALS[0],OFFICIALS[1]); else presWho(null);
   for(let n=1;n<=8;n++){const b=st.board[n]; const [x,y]=tokXY(n,st.pos[n],b); TOK[n].style.transform=`translate(${x}px,${y}px)`; TOK[n].style.opacity=b.status==="active"?1:.3; TOK[n].querySelector(".ring").setAttribute("opacity",sh.includes(n)?1:0);}
   if(anim){cancelAnimationFrame(anim);anim=null}
-  const show=(prog,light)=>{
+  const show=showTargets;
+  if(TR&&st.fire){ trainerField(); return; }
+  fieldCmd(""); fieldReport(null); if(!(TR&&st.fire)) setFiring(false); const tok=++ANIM.tok; if(!(TR&&st.fire)) setResPending(!!(st.fire&&animate)); ANIM.wait=false; ANIM.hooks=null; if(ANIM.safety){clearTimeout(ANIM.safety);ANIM.safety=null;}
+  /* shots: red lights after ATTENTION, then the green light with the shots landing one by one */
+  const runShots=redMs=>{ if(tok!==ANIM.tok) return; ANIM.wait=false; if(ANIM.safety){clearTimeout(ANIM.safety);ANIM.safety=null;}
+    const red=redMs/SPEED, green=4000/SPEED, hold=1000/SPEED; ANIM.t0=performance.now();
+    const loop=ANIM.loop=now=>{const e=now-ANIM.t0;
+      if(e<red){fieldCmd("ATTENTION");setFiring(true);show(0,"red");}
+      else if(e<red+green){fieldCmd("");setFiring(true);show((e-red)/green,"green");}
+      else if(e<red+green+hold){fieldCmd("");setFiring(false);show(1,"red");setResPending(false);}
+      else { show(1,"red"); setFiring(false); setResPending(false); anim=null; announce(); return; }
+      anim=requestAnimationFrame(loop);};
+    anim=requestAnimationFrame(loop); };
+  /* series over, red frame on: announce the hits */
+  const announce=()=>{ if(tok!==ANIM.tok) return; const rp=reportOf(st); fieldReport(st);
+    if(rp&&VOICE_ON&&SOUND&&synth){ ANIM.rptWait=true; const tk=tok; speak(rp,false,()=>{ if(tk===ANIM.tok){ANIM.rptWait=false;ANIM.doneAt=performance.now();} });
+      setTimeout(()=>{ if(tk===ANIM.tok&&ANIM.rptWait){ANIM.rptWait=false;ANIM.doneAt=performance.now();} },12000); }
+    else ANIM.doneAt=performance.now(); };
+  ANIM.rptWait=false;
+  if(st.present==="athletes" && animate){
+    const per=900/SPEED; ANIM.t0=performance.now();
+    const pl=ANIM.loop=now=>{ if(tok!==ANIM.tok) return; const j=Math.floor((now-ANIM.t0)/per);
+      for(let n=1;n<=8;n++) TOK[n].querySelector(".ring").setAttribute("opacity",n===j+1?1:0);
+      presWho(j<8?athWho(j+1):null);
+      if(j>=8){ anim=null; ANIM.doneAt=performance.now(); return; } anim=requestAnimationFrame(pl); };
+    anim=requestAnimationFrame(pl); return;
+  }
+  if(st.present==="officials" && animate){
+    const per=1800/SPEED; ANIM.t0=performance.now();
+    const pl=ANIM.loop=now=>{ if(tok!==ANIM.tok) return; const j=Math.floor((now-ANIM.t0)/per);
+      if(j<2) presWho(OFFICIALS[j]); else { presWho(OFFICIALS[0],OFFICIALS[1]); anim=null; ANIM.doneAt=performance.now(); return; }
+      anim=requestAnimationFrame(pl); };
+    anim=requestAnimationFrame(pl); return;
+  }
+  if(st.fire && animate){
+    show(0,null);
+    if(VOICE_ON&&SOUND&&synth&&(st.cmds||[]).some(c=>c.c==="ATTENTION")){
+      /* narration on: follow the spoken commands, the shots start only after "ATTENTION" has been said */
+      ANIM.wait=true;
+      ANIM.hooks={tok,
+        ready:()=>{ if(tok===ANIM.tok&&ANIM.wait){fieldCmd("READY");show(0,null);} },
+        attStart:()=>{ if(tok===ANIM.tok&&ANIM.wait){fieldCmd("ATTENTION");setFiring(true);show(0,"red");} },
+        attEnd:()=>runShots(1200)};
+      const safe=()=>{ if(tok!==ANIM.tok||!ANIM.wait) return; if(PAUSE.on||(synth&&(synth.speaking||synth.pending))){ANIM.safety=setTimeout(safe,1000);return;} runShots(1200); };
+      ANIM.safety=setTimeout(safe,4000);
+    } else {
+      /* no narration: READY, then ATTENTION, then the shots */
+      fieldCmd("READY"); const rdy=1300/SPEED; ANIM.t0=performance.now();
+      const pre=ANIM.loop=now=>{ if(tok!==ANIM.tok) return; if(now-ANIM.t0<rdy){anim=requestAnimationFrame(pre);return;} anim=null; runShots(1700); };
+      anim=requestAnimationFrame(pre);
+    }
+  } else { show(st.fire?1:0, st.fire?"red":null); if(st.fire) fieldReport(st); }
+}
+/* targets: prog 0..1 = share of the 5 shots fired; light = red / green / none */
+function showTargets(prog,light){
+    const st=STEPS[I]; const sh=st.fire?st.fire.shooters:[];
     [1,2].forEach(b=>{
       const n=sh.find(m=>BANK[SIDE[m]]===b); const h=n?st.fire.hits[n]:null;
       BANKR[b].setAttribute("stroke",n&&light?(light==="green"?"var(--hit)":"var(--miss)"):"transparent");
-      TGT[b].forEach((c,k)=>{
-        const fired=h && prog>(k+0.6)/5;
-        c.setAttribute("fill",fired&&h[k]?"var(--hit)":"var(--target)");
-        c.setAttribute("stroke",fired&&!h[k]?"var(--miss)":"#000"); c.setAttribute("stroke-width",fired&&!h[k]?4:1.5);
-      });
+      if(!h||prog<=0) FXDONE[b]=0;
+      /* shots go from the right-hand target to the left: shot j lands on target k = 4 - j */
+      for(let j=0;j<5;j++){ const k=4-j; const c=TGT[b][k]; if(!c) continue; const hj=h?h[j]:null;
+        const fired=h && prog>(j+0.6)/5;
+        if(fired && light==="green" && j>=FXDONE[b]){ FXDONE[b]=j+1; shotFx(b,k,!!hj,n); }
+        else if(fired && j>=FXDONE[b]) FXDONE[b]=j+1;
+        const ho=HOLE[b][k]; if(ho){ const ps=(h&&!hj?MISSPOS:HOLEPOS)[k], sc=(+c.getAttribute("r")||13)/13;
+          ho.setAttribute("cx",+c.getAttribute("cx")+ps[0]*sc); ho.setAttribute("cy",+c.getAttribute("cy")+ps[1]*sc); ho.setAttribute("r",2.6*sc); ho.setAttribute("opacity",fired?.9:0); }
+        c.setAttribute("fill",fired&&hj?"var(--hit)":"var(--target)");
+        c.setAttribute("stroke",fired&&!hj?"var(--miss)":"#000"); c.setAttribute("stroke-width",fired&&!hj?4:1.5);
+      }
     });
     $("timerbar").style.width=(prog*100)+"%"; $("timert").textContent=(4-prog*4).toFixed(1)+"s";
-  };
-  if(st.fire && animate){
-    const red=900/SPEED, green=4000/SPEED; ANIM.t0=performance.now();
-    const loop=ANIM.loop=now=>{const e=now-ANIM.t0;
-      if(e<red){show(0,"red");} else if(e<red+green){show((e-red)/green,"green");} else {show(1,"red");anim=null;return;}
-      anim=requestAnimationFrame(loop);};
-    anim=requestAnimationFrame(loop);
-  } else show(st.fire?1:0, st.fire?"red":null);
+    if(st.fire){ let k=0; for(let j=0;j<5;j++) if(prog>(j+0.6)/5) k=j+1; setShotsSeen(k); }
+}
+/* CRO trainer: targets stay clear until ATTENTION, red lights from ATTENTION, hits appear during the green light */
+function trainerField(){
+  const st=STEPS[I]; if(!TR||!st.fire||!st.stages) return;
+  if(anim){cancelAnimationFrame(anim);anim=null}
+  const sg=st.stages; const ai=sg.findIndex(x=>x.say==="ATTENTION"); const gi=sg.findIndex(x=>x.light==="green");
+  if(ai<0||gi<0){ showTargets(1,"red"); return; }
+  const k=TR.k; setResPending(k<=gi); setFiring((k===ai&&TR.said)||(k>ai&&k<=gi));
+  fieldCmd((k===ai&&TR.said)||(k>ai&&k<gi)?"ATTENTION":(k===ai-1&&TR.said)||k===ai?"READY":"");
+  if(k<ai||(k===ai&&!TR.said)) showTargets(0,null);
+  else if(k<gi) showTargets(0,"red");
+  else if(k===gi) showTargets(Math.min(1,Math.max(0,1-TR.left/sg[gi].secs)),"green");
+  else showTargets(1,sg[k].light||"red");
+  if(k===sg.length-1&&k>gi&&TR.said&&reportOf(st)) fieldReport(st); else fieldReport(null);
 }
 
 /* ================= render ================= */
@@ -775,7 +931,7 @@ function render(animate){
   $("sp1").setAttribute("aria-pressed",SPEED===1); $("sp2").setAttribute("aria-pressed",SPEED===2);
   fillSelect($("vmode"),tt.vmode); fillSelect($("vrate"),tt.vrate); fillSelect($("scen"),tt.scen,SCEN);
   $("bvoice").textContent=VOICE_ON?tt.voiceOff:tt.voiceOn; fillVoices();
-  $("bstart").innerHTML=btnLbl(tt.fromStart); $("bstart").title=tt.fromStart; $("bstart").disabled=I===0&&!playT&&!PAUSE.on&&!TR; $("dlbtn").textContent=DL_DONE?tt.dlok:(location.protocol==="file:"?tt.dlloc:tt.dl); $("dlbtn").title=tt.dlt; $("kbdhint").innerHTML=tt.kbd; $("sndbtn").textContent=SOUND?tt.snd1:tt.snd0; $("sndbtn").setAttribute("aria-pressed",SOUND); $("bvoice").disabled=!synth; $("tbeep").disabled=!SOUND; $("clisten").disabled=!synth; $("fsbtn").textContent=document.fullscreenElement?tt.fsx:tt.fs; 
+  $("bstart").innerHTML=btnLbl(tt.fromStart); $("bstart").title=tt.fromStart; $("bstart").disabled=I===0&&!playT&&!PAUSE.on&&!TR; $("dlbtn").textContent=DL_DONE?tt.dlok:tt.dl; $("dlbtn").title=tt.dlt; $("kbdhint").innerHTML=tt.kbd; $("sndbtn").textContent=SOUND?tt.snd1:tt.snd0; $("sndbtn").setAttribute("aria-pressed",SOUND); $("bvoice").disabled=!synth; $("tbeep").disabled=!SOUND; $("clisten").disabled=!synth; $("fsbtn").textContent=document.fullscreenElement?tt.fsx:tt.fs; 
   const PL={1:{ar:"الذهبية",en:"gold"},3:{ar:"البرونزية",en:"bronze"},4:{ar:"المركز الرابع",en:"4th place"}};
   const seen=new Set(); const evs=EVENTS.filter(e=>{const k=e.t+e.s+(e.place||"");if(seen.has(k))return false;seen.add(k);return true;});
   $("scennote").textContent=!evs.length?tt.scenNote.none:evs.map(e=>e.t==="so"?`${tt.scenNote.so} ${e.s} (${L(PL[e.place])||e.place}).`:`${tt.scenNote.t85} ${e.s}.`).join(" ");
@@ -791,28 +947,43 @@ function fillSelect(sel,opts,val){const v=val!=null?val:sel.selectedIndex; sel.i
 function statusOf(st,n){const b=st.board[n];
   if(b.medal) return {k:b.medal,txt:t().st[b.medal]};
   if(b.status!=="active") return {k:"out",txt:`${t().st.out} (${b.place})`};
-  if(st.fire&&st.fire.shooters.includes(n)) return {k:"shoot",txt:t().st.shoot};
+  if(FIRING_NOW&&st.fire&&st.fire.shooters.includes(n)) return {k:"shoot",txt:t().st.shoot};
   return {k:"",txt:t().st[st.pos[n]]||""};
 }
 const nameTag=n=>hasName(n)?" "+esc(NAMES[n-1])+(ENTRIES[n-1].noc?` <span class="small">${esc(ENTRIES[n-1].noc.toUpperCase())}</span>`:""):"";
 function renderBoard(){
-  const st=STEPS[I]; const tt=t();
+  const st0=STEPS[I]; const tt=t(); const pend=RES_PENDING&&I>0;
+  /* while the shots are in the air: scores from before this step; the shooters' dots fill in as each shot lands */
+  const st=pend?{board:STEPS[I-1].board,fire:st0.fire,pos:st0.pos}:st0;
   const rows=[1,2,3,4,5,6,7,8].map(n=>({n,b:st.board[n]}));
-  const started=STEPS.slice(0,I+1).some(x=>x.fire&&x.fire.kind==="match");
+  const started=STEPS.slice(0,(pend?I-1:I)+1).some(x=>x.fire&&x.fire.kind==="match");
   rows.sort((x,y)=>{const ax=x.b.status==="active",ay=y.b.status==="active"; if(ax!==ay) return ax?-1:1; if(!ax) return x.b.place-y.b.place; return started?(y.b.total-x.b.total||x.n-y.n):x.n-y.n;});
   let h=`<thead><tr><th>${tt.col.rk}</th><th>${tt.col.sh}</th><th>${tt.col.last}</th><th>${tt.col.tot}</th><th>${tt.col.st}</th></tr></thead><tbody>`;
   rows.forEach((r,i)=>{const s=statusOf(st,r.n); const rk=r.b.status!=="active"?r.b.place:(started?i+1:"–");
-    const dots=r.b.last?r.b.last.map(x=>`<i class="${x?"h":"m"}"></i>`).join(""):"<i></i><i></i><i></i><i></i><i></i>";
-    h+=`<tr class="${s.k==="shoot"?"shoot":""} ${r.b.status!=="active"?"out":""}"><td>${rk}</td><td>${SIDE[r.n]} <span class="chip" style="background:${COLORS[r.n]};color:${INK[r.n]}">${r.n}</span>${nameTag(r.n)}</td><td><span class="dots">${dots}</span></td><td class="tot">${started?r.b.total:"–"}</td><td><span class="pill ${s.k}">${esc(s.txt)}</span></td></tr>`;});
+    const inAir=pend&&st0.fire&&st0.fire.shooters.includes(r.n);
+    /* dots laid out like the 5 targets: shot 1 on the right-hand dot, shot 5 on the left */
+    const dotsOf=(h,seen)=>[4,3,2,1,0].map(j=>j<seen?`<i class="${h[j]?"h":"m"}"></i>`:"<i></i>").join("");
+    const dots=inAir?dotsOf(st0.fire.hits[r.n],SHOTS_SEEN):r.b.last?dotsOf(r.b.last,5):"<i></i><i></i><i></i><i></i><i></i>";
+    h+=`<tr class="${s.k==="shoot"?"shoot":""} ${r.b.status!=="active"?"out":""} ${(st0.tie||[]).includes(r.n)?"tie":""}"><td>${rk}</td><td>${SIDE[r.n]} <span class="chip" style="background:${COLORS[r.n]};color:${INK[r.n]}">${r.n}</span>${nameTag(r.n)}</td><td><span class="dots">${dots}</span></td><td class="tot">${started?r.b.total:"–"}</td><td><span class="pill ${s.k}">${esc(s.txt)}</span></td></tr>`;});
   $("board").innerHTML=h+"</tbody>";
 }
+/* while the shots of a firing step are still in the air, the results card shows the scores from before that step */
+let RES_PENDING=false, SHOTS_SEEN=0, FIRING_NOW=false;
+/* Scoreboard status "Firing": from the ATTENTION command until the last shot has landed */
+function setFiring(v){ v=!!v; if(v===FIRING_NOW) return; FIRING_NOW=v; renderBoard(); }
+function setResPending(v){ v=!!(v&&I>0); if(v===RES_PENDING) return; RES_PENDING=v; if(v) SHOTS_SEEN=0; renderResults(); renderBoard(); }
+/* number of shots that have landed (0..5), shown on the Scoreboard while the series is fired */
+function setShotsSeen(k){ if(k===SHOTS_SEEN) return; SHOTS_SEEN=k; if(RES_PENDING) renderBoard(); }
 function renderResults(){
-  const st=STEPS[I]; const tt=t(); const cs=st.fire&&st.fire.kind==="match"?st.fire.series:null;
+  const st0=STEPS[I]; const st=RES_PENDING&&I>0?{res:STEPS[I-1].res,board:STEPS[I-1].board,fire:st0.fire}:st0; const tt=t(); const cs=st.fire&&st.fire.kind==="match"?st.fire.series:null;
   let h=`<thead><tr><th>${tt.col.sh}</th>`; for(let s=1;s<=8;s++) h+=`<th class="${cs===s?"cur":""}">${s}</th>`; h+=`<th>${tt.col.so}</th><th>${tt.col.tot}</th><th>${tt.col.rk}</th></tr></thead><tbody>`;
-  for(let n=1;n<=8;n++){const r=st.res[n];
-    h+=`<tr class="${r.status!=="active"?"out":""}"><td><span class="chip" style="background:${COLORS[n]};color:${INK[n]}">${n}</span>${nameTag(n)}</td>`;
+  const started=STEPS.slice(0,(st===st0?I:I-1)+1).some(x=>x.fire&&x.fire.kind==="match");
+  const rows=[1,2,3,4,5,6,7,8].map(n=>({n,r:st.res[n]}));
+  rows.sort((x,y)=>{const ax=x.r.status==="active",ay=y.r.status==="active"; if(ax!==ay) return ax?-1:1; if(!ax) return x.r.place-y.r.place; return started?(y.r.total-x.r.total||x.n-y.n):x.n-y.n;});
+  rows.forEach(({n,r},i)=>{const md=st.board[n].medal; const rk=r.status!=="active"?r.place:(started?i+1:"–");
+    h+=`<tr class="${r.status!=="active"?"out":""} ${r.status!=="active"&&!md?"elim":""} ${md?"md-"+md:""} ${(st0.tie||[]).includes(n)?"tie":""}"><td><span class="chip" style="background:${COLORS[n]};color:${INK[n]}">${n}</span>${nameTag(n)}</td>`;
     for(let s=1;s<=8;s++) h+=`<td class="${cs===s?"cur":""}">${r.ser[s]!=null?r.ser[s]:""}</td>`;
-    h+=`<td>${r.so.join(" / ")}</td><td class="tot">${Object.keys(r.ser).length?r.total:"–"}</td><td>${r.place||"–"}</td></tr>`;}
+    h+=`<td>${r.so.join(" / ")}</td><td class="tot">${Object.keys(r.ser).length?r.total:"–"}</td><td class="rk">${rk}</td></tr>`;});
   $("results").innerHTML=h+"</tbody>";
 }
 
@@ -822,7 +993,8 @@ function nextStep(){ if(I>=STEPS.length-1){stopPlay();return false;}
   if($("quizme").checked && !GATE_OK){ openGate(); return false; }
   GATE_OK=false; go(I+1,true); return true; }
 function stopPlay(){ if(playT){clearTimeout(playT);playT=null;} PAUSE.play=false; $("bplay").innerHTML=btnLbl(t().play); $("bplay").title=t().play; updPause(); }
-function playTick(){ if(!nextStep()){stopPlay();return} const d=(STEPS[I].fire?6200:3800)/SPEED; PLAY_DUE=performance.now()+d; playT=setTimeout(playTick,d); }
+function playTick(){ if(ANIM.wait||anim||ANIM.rptWait||performance.now()-(ANIM.doneAt||0)<1500/SPEED){ PLAY_DUE=performance.now()+300; playT=setTimeout(playTick,300); return; }
+  if(!nextStep()){stopPlay();return} const d=(STEPS[I].fire?9200:3800)/SPEED; PLAY_DUE=performance.now()+d; playT=setTimeout(playTick,d); }
 let PLAY_DUE=0;
 function play(){ if(playT||PAUSE.play){ if(PAUSE.on) clearPause(); stopPlay(); return }
   if(PAUSE.on) clearPause();
@@ -830,7 +1002,7 @@ function play(){ if(playT||PAUSE.play){ if(PAUSE.on) clearPause(); stopPlay(); r
 
 /* ================= pause / resume ================= */
 const PAUSE={on:false,play:false,left:0,anim:false};
-function busy(){ return !!(playT||anim||(TR&&!TR.paused)||(synth&&synth.speaking&&!synth.paused)); }
+function busy(){ return !!(playT||anim||ANIM.wait||ANIM.rptWait||(TR&&!TR.paused)||(synth&&synth.speaking&&!synth.paused)); }
 function updPause(){ const b=$("bpause"); if(!b) return; const tt=t(); ["bstart","bplay"].forEach(id=>$(id).setAttribute("aria-label",$(id).title)); b.innerHTML=btnLbl(PAUSE.on?tt.resumeB:tt.pauseB); b.title=PAUSE.on?tt.resumeB:tt.pauseB; b.setAttribute("aria-label",b.title);
   b.setAttribute("aria-pressed",PAUSE.on); b.disabled=!PAUSE.on&&!busy(); }
 function pauseAll(){
@@ -876,8 +1048,8 @@ let WAKE=null;
 async function keepAwake(on){ try{ if(on&&navigator.wakeLock&&!WAKE){ WAKE=await navigator.wakeLock.request("screen"); } else if(!on&&WAKE){ await WAKE.release(); WAKE=null; } }catch(e){WAKE=null} }
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&TR) keepAwake(true); });
 function beep(f,d){ if(!SOUND||!$("tbeep").checked) return; try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==="suspended") actx.resume(); const o=actx.createOscillator(), g=actx.createGain(); o.frequency.value=f||880; g.gain.value=.08; o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime+(d||.18)); }catch(e){} }
-function openTrainer(){ keepAwake(true); stopPlay(); $("gate").hidden=true; $("trainer").hidden=false; const id=++TRID; TR={id,k:0,left:STEPS[I].stages[0].secs,paused:false,said:false,last:performance.now(),hold:0}; beep(660,.08); renderTrainer(); requestAnimationFrame(()=>loopTrainer(id)); }
-function closeTrainer(){ TR=null; $("trainer").hidden=true; keepAwake(false); }
+function openTrainer(){ keepAwake(true); stopPlay(); $("gate").hidden=true; $("trainer").hidden=false; const id=++TRID; TR={id,k:0,left:STEPS[I].stages[0].secs,paused:false,said:false,last:performance.now(),hold:0}; beep(660,.08); renderTrainer(); trainerField(); requestAnimationFrame(()=>loopTrainer(id)); }
+function closeTrainer(){ const was=!!TR; TR=null; RES_PENDING=false; FIRING_NOW=false; renderResults(); renderBoard(); $("trainer").hidden=true; keepAwake(false); if(was&&STEPS[I]&&STEPS[I].fire) renderField(false); }
 function renderTrainer(){
   if(!TR) return; const tt=t(); const st=STEPS[I]; const sg=st.stages[TR.k];
   $("tcount").textContent=Math.max(0,Math.ceil(TR.left));
@@ -891,7 +1063,7 @@ function renderTrainer(){
 function advanceStage(){
   const st=STEPS[I];
   if(TR.k<st.stages.length-1){ TR.k++; TR.left=st.stages[TR.k].secs; TR.said=false; TR.hold=0; renderTrainer(); return; }
-  if($("tauto").checked && I<STEPS.length-1){ go(I+1,true); TR.k=0; TR.left=STEPS[I].stages[0].secs; TR.said=false; TR.hold=0; renderTrainer(); }
+  if($("tauto").checked && I<STEPS.length-1){ TR.k=0; TR.said=false; TR.hold=0; go(I+1,true); TR.left=STEPS[I].stages[0].secs; renderTrainer(); trainerField(); }
   else { TR.paused=true; TR.left=0; renderTrainer(); }
 }
 function loopTrainer(id){
@@ -902,6 +1074,7 @@ function loopTrainer(id){
       if(TR.left<=0){ TR.left=0; if(sg.say){TR.said=true; beep(990,.25); TR.hold=2.2; if(VOICE_ON&&SOUND) speak(sg.say);} else TR.hold=0.4; renderTrainer(); } }
     else { TR.hold-=dt; if(TR.hold<=0) advanceStage(); }
     $("tcount").textContent=Math.max(0,Math.ceil(TR.left));
+    trainerField();
   }
   requestAnimationFrame(()=>loopTrainer(id));
 }
@@ -929,15 +1102,17 @@ if(synth){ loadVoices(); try{ synth.addEventListener?synth.addEventListener("voi
 function pickVoice(arabic){ voicesNow();
   if(arabic) return defaultAr();
   const want=$("vvoice").value; return VOICES.find(x=>x.name===want&&isEn(x)) || defaultEn(); }
-function speak(text,force){
+function speak(text,force,onDone){
   if(!synth||!text||(!SOUND&&!force)) return;
-  const parts=String(text).split(/(?<=[.!?؟…])\s+/).map(x=>x.trim()).filter(Boolean);
+  const parts=String(text).split(/(?<=[.!?؟…])(?<!\bNO\.)\s+/).map(x=>x.trim()).filter(Boolean);
   const rate=[1,.8,1.2][$("vrate").selectedIndex]||1;
   const go=()=>{ try{ window.__rfpmU=[]; parts.forEach(pt=>{ const arabic=/[\u0600-\u06FF]/.test(pt); const v=pickVoice(arabic); const u=new SpeechSynthesisUtterance(pt);
-      if(v){u.voice=v;u.lang=v.lang;} else u.lang=arabic?"ar":"en-GB"; u.rate=rate; u.volume=1; window.__rfpmU.push(u); synth.speak(u); }); if(synth.paused&&synth.resume) synth.resume(); }catch(e){} };
+      if(v){u.voice=v;u.lang=v.lang;} else u.lang=arabic?"ar":"en-GB"; u.rate=rate; u.volume=1;
+      const hk=ANIM.hooks; if(hk){ if(/READY[.!]?$/.test(pt)) u.onstart=hk.ready; else if(/^ATTENTION[.!]?$/.test(pt)){ u.onstart=hk.attStart; u.onend=hk.attEnd; } } window.__rfpmU.push(u); synth.speak(u); });
+      if(onDone&&window.__rfpmU.length){ const lu=window.__rfpmU[window.__rfpmU.length-1]; const prev=lu.onend; lu.onend=e=>{ prev&&prev(e); onDone(); }; } if(synth.paused&&synth.resume) synth.resume(); }catch(e){} };
   try{ if(synth.speaking||synth.pending){ synth.cancel(); setTimeout(go,80); } else go(); }catch(e){}
 }
-function speakStep(){ if(!VOICE_ON||!SOUND) return; const st=STEPS[I]; const cmds=(st.cmds||[]).map(c=>c.c).join(". ");
+function speakStep(){ if(!VOICE_ON||!SOUND) return; const st=STEPS[I]; const rp=reportOf(st); const cmds=(st.cmds||[]).filter(c=>c.c!==rp).map(c=>c.c).join(". ");
   const txt=$("vmode").selectedIndex===1?(cmds||L(st.title)):(L(st.title)+". "+L(st.desc).replace(/\{(\d)\}/g,"$1")+(cmds?". "+cmds:"")); speak(txt); }
 $("bvoice").onclick=()=>{ if(!SOUND){ toggleSound(); return; } VOICE_ON=!VOICE_ON; if(VOICE_ON) speakStep(); else {try{synth&&synth.cancel()}catch(e){}} render(false); };
 if(!synth){ $("bvoice").disabled=true; }
@@ -1221,20 +1396,44 @@ $("bclear").onclick=()=>{ ENTRIES=Array.from({length:8},()=>({name:"",noc:""}));
 /* ================= save for offline ================= */
 let DL_DONE=false;
 const DL_NAME="RFPM-Final-Simulator-offline.html";
+const OFFLINE_B64="";
+let DLCAP;
+const DLP=(()=>{ try{ return (window.claude&&window.claude.use)?window.claude.use("downloads").catch(()=>null):Promise.resolve(null); }catch(e){ return Promise.resolve(null); } })();
+DLP.then(d=>{ DLCAP=d||null; });
+const PAGE_URL="https://claude.ai/artifact/EvXb8TPjBV8KiTSbxCqZGb";
+function dlDone(){ DL_DONE=true; render(false); setTimeout(()=>{DL_DONE=false; render(false);},6000); }
 async function saveOffline(){
-  const blob=new Blob([SRC],{type:"text/html;charset=utf-8"});
-  const done=()=>{ DL_DONE=true; render(false); setTimeout(()=>{DL_DONE=false; render(false);},6000); };
-  // Phones/tablets: the share sheet lets the user "Save to Files" / "Save to device"
-  const touch=matchMedia("(hover:none)").matches;
-  if(touch && navigator.canShare){
-    try{ const f=new File([blob],DL_NAME,{type:"text/html"});
-      if(navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:"RFPM Final Simulator"}); done(); return; } }
-    catch(e){ if(e&&e.name==="AbortError") return; }
+  const bytes=OFFLINE_B64?Uint8Array.from(atob(OFFLINE_B64),c=>c.charCodeAt(0)):new TextEncoder().encode(SRC);
+  let d=DLCAP;
+  if(d===undefined) d=await Promise.race([DLP,new Promise(r=>setTimeout(()=>r(null),4000))]);
+  if(d){ try{ await d.save({filename:DL_NAME,data:bytes}); dlDone(); return; }
+         catch(e){ if(e&&e.code==="declined") return; } }
+  let top=false; try{ top=(window.top===window); }catch(e){}
+  if(top){
+    const blob=new Blob([bytes],{type:"text/html;charset=utf-8"});
+    const touch=matchMedia("(hover:none)").matches;
+    if(touch&&navigator.canShare){ try{ const f=new File([blob],DL_NAME,{type:"text/html"});
+      if(navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:DL_NAME}); dlDone(); return; } }
+      catch(e){ if(e&&e.name==="AbortError") return; } }
+    try{ const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=DL_NAME; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),4000); dlDone(); return; }catch(e){}
   }
-  try{ const url=URL.createObjectURL(blob); const a=document.createElement("a");
-    a.href=url; a.download=DL_NAME; a.rel="noopener"; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),4000); done(); }
-  catch(e){ window.open(URL.createObjectURL(blob),"_blank"); }
+  saveHelp();
+}
+function saveHelp(){
+  const ar=lang==="ar"; let m=document.getElementById("savehelp");
+  if(!m){ m=document.createElement("div"); m.id="savehelp"; m.setAttribute("role","dialog"); document.body.appendChild(m);
+    m.addEventListener("click",e=>{ if(e.target===m||e.target.id==="shclose") m.hidden=true; }); }
+  m.dir=ar?"rtl":"ltr";
+  m.innerHTML=`<div class="shbox"><h3>${ar?"الحفظ غير متاح داخل هذا التطبيق":"Saving isn't available inside this app"}</h3>
+  <p>${ar?"لحفظ المحاكي على الموبايل واستخدامه بدون إنترنت:":"To save the simulator on your phone and use it offline:"}</p>
+  <ol><li>${ar?"انسخ الرابط بالزر أدناه.":"Copy the link with the button below."}</li>
+  <li>${ar?"افتحه في متصفح الموبايل (Chrome أو Safari) مع تسجيل الدخول إلى claude.ai.":"Open it in your phone's browser (Chrome or Safari), signed in to claude.ai."}</li>
+  <li>${ar?"اضغط «⬇ حفظ للعمل بدون إنترنت» مرة أخرى.":"Tap “⬇ Save for offline use” again."}</li></ol>
+  <p class="shnote">${ar?"لفتح الملف المحفوظ لاحقاً: على أندرويد افتحه من «التنزيلات» باستخدام Chrome. على iPhone يلزم تطبيق لعرض ملفات HTML.":"To open the saved file later: on Android, open it from Downloads with Chrome. On iPhone you need an HTML viewer app."}</p>
+  <p class="shurl" dir="ltr">${PAGE_URL}</p>
+  <div class="shbtns"><button class="btn primary" id="shcopy">${ar?"نسخ الرابط":"Copy link"}</button><button class="btn" id="shclose">${ar?"إغلاق":"Close"}</button></div></div>`;
+  m.querySelector("#shcopy").onclick=async e=>{ const b=e.currentTarget; try{ await navigator.clipboard.writeText(PAGE_URL); b.textContent=ar?"✓ تم النسخ":"✓ Copied"; }catch(err){ b.textContent=ar?"انسخ الرابط يدوياً":"Copy the link by hand"; } };
+  m.hidden=false;
 }
 $("dlbtn").onclick=saveOffline;
 const FS_OK=!!(document.documentElement.requestFullscreen&&document.fullscreenEnabled!==false);
@@ -1276,8 +1475,8 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const k in TOK) TOK[k].
 })();
 </script>
 
+
 <script>
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
 </script>
-</body>
-</html>
+</body></html>
