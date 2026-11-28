@@ -421,7 +421,9 @@ body[dir="rtl"] .resrow .boardcard{order:0}
           <div class="row"><span class="small" id="speedl"></span><div class="seg" role="group"><button id="sp1" aria-pressed="true">×1</button><button id="sp2" aria-pressed="false">×2</button></div>
             <label class="row small" style="margin-inline-start:auto"><input type="checkbox" id="quizme"><span id="quizmel"></span></label></div>
           <div class="row"><button class="btn" id="bvoice"></button><select class="grow" id="vmode" aria-label="Narration"></select></div>
-          <div class="row"><select class="grow" id="vrate" aria-label="Rate"></select><select class="grow" id="vvoice" aria-label="Voice"></select></div>
+          <div class="row"><select class="grow" id="vrate" aria-label="Rate"></select></div>
+          <div class="row"><span class="small" id="vcmdl" style="min-width:7.5em"></span><select class="grow" id="vvoice" aria-label="Commands voice"></select></div>
+          <div class="row"><span class="small" id="vexpl" style="min-width:7.5em"></span><select class="grow" id="vexp" aria-label="Explanation voice"></select></div>
           <div class="row"><select class="grow" id="scen" aria-label="Scenario"></select></div>
           <p class="small" id="scennote" style="margin:0"></p>
           <p class="small kbd" id="kbdhint" style="margin:0"></p>
@@ -493,7 +495,7 @@ ar:{eyebrow:"المسدس السريع 25م رجال · نهائي ISSF · 8 م�
  step:"الخطوة",of:"من",cmdcap:"أوامر رئيس ضباط الميدان (CRO) وتوقيتها",nocmd:"لا يوجد أمر في هذه الخطوة",train:"⏱ تدريب رئيس ضباط الميدان بالزمن الحقيقي من هنا",
  sayAt:"عند الصفر قل:",sayNow:"قل الآن",wait:"انتظر",pause:"إيقاف مؤقت",resume:"استئناف",nextStage:"المرحلة التالية",close:"إغلاق",auto:"أكمل التالي تلقائياً",beep:"تنبيه صوتي",
  prev:"→ السابق",next:"التالي ←",play:"▶ تشغيل",stop:"■ إيقاف",pauseB:"❚❚ إيقاف مؤقت",resumeB:"▶ استئناف",speed:"السرعة",quizme:"اختبرني قبل كل خطوة",
- voiceOn:"🔊 تشغيل الشرح الصوتي",voiceOff:"🔇 إيقاف الشرح الصوتي",vmode:["الشرح والأوامر","الأوامر فقط"],vrate:["قراءة عادية","قراءة بطيئة","قراءة سريعة"],novoice:"الصوت الافتراضي للجهاز",
+ voiceOn:"🔊 تشغيل الشرح الصوتي",voiceOff:"🔇 إيقاف الشرح الصوتي",vmode:["الشرح والأوامر","الأوامر فقط"],vrate:["قراءة عادية","قراءة بطيئة","قراءة سريعة"],novoice:"الصوت الافتراضي للجهاز",vcmd:"صوت الأوامر",vexp:"صوت الشرح",
  scen:["سيناريو نتائج جديد…","تعادل يُحسم برقم البداية (8–5)","رمي فض تعادل على المركز الرابع","رمي فض تعادل على البرونزية","رمي فض تعادل بعد المجموعة 8 (الذهبية)"],fromStart:"↺ إعادة من البداية",
  names:"أسماء المتأهلين (اختياري)",usenames:"استخدام أسماء المتأهلين",nameshelp:"اكتب اسم العائلة لكل رامٍ حسب رقم البداية في النهائي (1 = الأعلى في التأهيل). الدولة اختيارية. رئيس ضباط الميدان ينادي اسم العائلة، والاسم يظهر في الملعب ولوحة النتائج.",pasteph:"أو الصق القائمة هنا، اسم في كل سطر بالترتيب:\nMUELLER GER\nPETER GER\n…",fill:"تعبئة من القائمة",clearn:"مسح الأسماء",famph:"اسم العائلة",nocph:"الدولة",board:"لوحة النتائج",boardsub:"إصابة / إخفاق · آخر مجموعة",res:"كارت النتائج الكامل",ressub:"إصابات كل مجموعة، يتحدث مع كل خطوة",
  col:{rk:"المركز",sh:"الرامي",last:"آخر مجموعة",tot:"المجموع",st:"الحالة",so:"فض تعادل"},
@@ -512,7 +514,7 @@ en:{eyebrow:"25m Rapid Fire Pistol Men · ISSF Final · 8 series × 5 shots in 4
  step:"Step",of:"of",cmdcap:"CRO commands and timing",nocmd:"No command in this step",train:"⏱ Train as CRO in real time from here",
  sayAt:"At zero, say:",sayNow:"Say now",wait:"Wait",pause:"Pause",resume:"Resume",nextStage:"Next stage",close:"Close",auto:"Continue automatically",beep:"Sound cue",
  prev:"← Back",next:"Next →",play:"▶ Play",stop:"■ Stop",pauseB:"❚❚ Pause",resumeB:"▶ Resume",speed:"Speed",quizme:"Quiz me before each step",
- voiceOn:"🔊 Play narration",voiceOff:"🔇 Stop narration",vmode:["Explanation and commands","Commands only"],vrate:["Normal speed","Slow","Fast"],novoice:"Device default voice",
+ voiceOn:"🔊 Play narration",voiceOff:"🔇 Stop narration",vmode:["Explanation and commands","Commands only"],vrate:["Normal speed","Slow","Fast"],novoice:"Device default voice",vcmd:"Commands voice",vexp:"Explanation voice",
  scen:["New random results…","Tie decided by start number (8th–5th)","Shoot-off for 4th place","Shoot-off for bronze","Shoot-off after series 8 (gold)"],fromStart:"↺ Restart",
  names:"Finalists' names (optional)",usenames:"Use finalists' names",nameshelp:"Enter each athlete's family name by Final Start Number (1 = best qualification rank). Country code is optional. The CRO calls the family name, and it shows on the field and the scoreboard.",pasteph:"Or paste the list here, one name per line in order:\nMUELLER GER\nPETER GER\n…",fill:"Fill from list",clearn:"Clear names",famph:"Family name",nocph:"NOC",board:"Scoreboard",boardsub:"Hit / miss · last series",res:"Full results card",ressub:"Hits per series, updated at every step",
  col:{rk:"Rank",sh:"Athlete",last:"Last series",tot:"Total",st:"Status",so:"Shoot-off"},
@@ -629,7 +631,7 @@ function simulate(plan,names,quick){
   sight([5,7],[5,6,7,8],true); sight([6,8],[5,6,7,8],false);
   {const stg=[{lbl:{ar:"اتخاذ مواقع المباراة",en:"Match positions"},secs:20,say:null,hint:{ar:"بعد 20 ثانية يُنادى أول ثنائي.",en:"After 20 seconds the first pair is called."}}];
    push({ph:1,tag:{ar:"المباراة",en:"Match"},title:{ar:"مواقع المجموعة 1: الأيسر على النقطة والأيمن خطوة للخلف",en:"Series 1 positions: left on the point, right one step back"},
-    desc:{ar:"ينقل 5، 6، 7، 8 ما تبقى من ذخيرة الاختبار إلى منطقة الذخيرة. {1} و{3} (A وC) على نقطة الرمي، و{2} و{4} (B وD) خطوة للخلف في منطقة الانتظار. رمي المسابقة يبدأ عند 0:00.",en:"5, 6, 7, 8 move their remaining sighting ammunition to the Ammunition Area. {1} and {3} (A and C) stand at the firing point; {2} and {4} (B and D) wait one step back in the Waiting Area. Competition firing starts at 0:00."},
+    desc:{ar:"ينقل 5، 6، 7، 8 ما تبقى من ذخيرة الاختبار إلى منطقة الذخيرة. {1} و{3} (A وC) على نقطة الرمي، و{2} و{4} (B وD) خطوة للخلف في منطقة الانتظار.",en:"5, 6, 7, 8 move their remaining sighting ammunition to the Ammunition Area. {1} and {3} (A and C) stand at the firing point; {2} and {4} (B and D) wait one step back in the Waiting Area."},
     ref:"6.17.4 i",pos:pm(n=>[1,3].includes(n)?"fp":[2,4].includes(n)?"wait":"ammo"),stages:stg,cmds:[]});}
 
   // ---- match ----
@@ -941,7 +943,7 @@ function render(animate){
   $("sp1").setAttribute("aria-pressed",SPEED===1); $("sp2").setAttribute("aria-pressed",SPEED===2);
   fillSelect($("vmode"),tt.vmode); fillSelect($("vrate"),tt.vrate); fillSelect($("scen"),tt.scen,SCEN);
   $("bvoice").textContent=VOICE_ON?tt.voiceOff:tt.voiceOn; fillVoices();
-  $("bstart").innerHTML=btnLbl(tt.fromStart); $("bstart").title=tt.fromStart; $("bstart").disabled=I===0&&!playT&&!PAUSE.on&&!TR; $("dlbtn").textContent=DL_DONE?tt.dlok:tt.dl; $("dlbtn").title=tt.dlt; $("kbdhint").innerHTML=tt.kbd; $("sndbtn").textContent=SOUND?tt.snd1:tt.snd0; $("sndbtn").setAttribute("aria-pressed",SOUND); $("bvoice").disabled=!synth; $("tbeep").disabled=!SOUND; $("clisten").disabled=!synth; $("fsbtn").textContent=document.fullscreenElement?tt.fsx:tt.fs; 
+  $("bstart").innerHTML=btnLbl(tt.fromStart); $("bstart").title=tt.fromStart; $("bstart").disabled=I===0&&!playT&&!PAUSE.on&&!TR; $("dlbtn").textContent=DL_DONE?tt.dlok:tt.dl; $("dlbtn").title=tt.dlt; $("kbdhint").innerHTML=tt.kbd; $("vcmdl").textContent=tt.vcmd; $("vexpl").textContent=tt.vexp; $("sndbtn").textContent=SOUND?tt.snd1:tt.snd0; $("sndbtn").setAttribute("aria-pressed",SOUND); $("bvoice").disabled=!synth; $("tbeep").disabled=!SOUND; $("clisten").disabled=!synth; $("fsbtn").textContent=document.fullscreenElement?tt.fsx:tt.fs; 
   const PL={1:{ar:"الذهبية",en:"gold"},3:{ar:"البرونزية",en:"bronze"},4:{ar:"المركز الرابع",en:"4th place"}};
   const seen=new Set(); const evs=EVENTS.filter(e=>{const k=e.t+e.s+(e.place||"");if(seen.has(k))return false;seen.add(k);return true;});
   $("scennote").textContent=!evs.length?tt.scenNote.none:evs.map(e=>e.t==="so"?`${tt.scenNote.so} ${e.s} (${L(PL[e.place])||e.place}).`:`${tt.scenNote.t85} ${e.s}.`).join(" ");
@@ -1111,32 +1113,53 @@ let SOUND=false; try{ if(localStorage.getItem("rfpm2-sound")==="1") SOUND=true; 
 const synth=("speechSynthesis" in window)?window.speechSynthesis:null;
 function voicesNow(){ try{ const v=synth?synth.getVoices():[]; if(v&&v.length) VOICES=v; }catch(e){} return VOICES; }
 function loadVoices(){ voicesNow(); fillVoices(); }
-let VOICE_PREF=null; try{ VOICE_PREF=localStorage.getItem("rfpm2-voice"); }catch(e){}
+let VOICE_PREF=null, EXP_PREF={}; try{ VOICE_PREF=localStorage.getItem("rfpm2-voice"); EXP_PREF=JSON.parse(localStorage.getItem("rfpm2-expvoice")||"{}")||{}; }catch(e){}
+/* voice gender from known voice names (the browser does not report it): commands = man, explanation = woman */
+const FEMV=/samantha|karen|moira|tessa|serena|fiona|victoria|allison|\bava\b|susan|zira|hazel|\bkate\b|catherine|martha|nicky|female|laila|mariam|hoda|salma|zariyah|amina|\bsara\b|noura|joanna|\bamy\b|emma|kendra|kimberly|salli|\bivy\b|libby|sonia|jenny|\baria\b|natasha|clara|veena|tessa|shelley|sandy|flo\b|grandma/i;
+const MALV=/daniel|arthur|\balex\b|\bfred\b|\btom\b|oliver|aaron|rishi|gordon|\blee\b|reed|\bmale\b|maged|tarik|naayf|hamed|shakir|bassel|david|\bmark\b|george|james|ryan|\bguy\b|davis|brian|matthew|joey|justin|russell|thomas|ralph|eddy|rocko|grandpa|junior/i;
+const vgen=v=>v?(FEMV.test(v.name)?"f":(MALV.test(v.name)?"m":"")):"";
+const gmark=v=>vgen(v)==="f"?" ♀":(vgen(v)==="m"?" ♂":"");
 const isEn=v=>(v.lang||"").toLowerCase().startsWith("en"), isAr=v=>(v.lang||"").toLowerCase().startsWith("ar");
 function defaultEn(){ const en=VOICES.filter(isEn);
-  return en.find(v=>v.name==="Daniel"&&/en-GB/i.test(v.lang)) || en.find(v=>/^daniel\b/i.test(v.name)) || en.find(v=>/en-GB/i.test(v.lang)&&v.localService) || en.find(v=>/en-GB/i.test(v.lang)) || en.find(v=>v.localService) || en[0] || null; }
-function defaultAr(){ const ar=VOICES.filter(isAr); return ar.find(v=>v.localService)||ar[0]||null; }
+  return en.find(v=>v.name==="Daniel"&&/en-GB/i.test(v.lang)) || en.find(v=>/^daniel\b/i.test(v.name)) || en.find(v=>vgen(v)==="m"&&/en-GB/i.test(v.lang)) || en.find(v=>vgen(v)==="m") || en.find(v=>/en-GB/i.test(v.lang)&&v.localService) || en.find(v=>/en-GB/i.test(v.lang)) || en.find(v=>v.localService) || en[0] || null; }
+function defaultAr(){ const ar=VOICES.filter(isAr); return ar.find(v=>vgen(v)==="m"&&v.localService)||ar.find(v=>vgen(v)==="m")||ar.find(v=>v.localService)||ar[0]||null; }
+function femAr(){ const ar=VOICES.filter(isAr); return ar.find(v=>vgen(v)==="f"&&v.localService)||ar.find(v=>vgen(v)==="f")||ar.find(v=>vgen(v)!=="m")||defaultAr(); }
 function fillVoices(){ const sel=$("vvoice"); const en=VOICES.filter(isEn);
   const keep=VOICE_PREF||sel.value; const d=defaultEn();
-  sel.innerHTML=en.length?en.map(v=>`<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})${d&&v.name===d.name?" ★":""}</option>`).join(""):`<option value="">${esc(t().novoice)}</option>`;
-  sel.value=en.some(v=>v.name===keep)?keep:(d?d.name:""); }
+  sel.innerHTML=en.length?en.map(v=>`<option value="${esc(v.name)}">${esc(v.name)}${gmark(v)} (${esc(v.lang)})${d&&v.name===d.name?" ★":""}</option>`).join(""):`<option value="">${esc(t().novoice)}</option>`;
+  sel.value=en.some(v=>v.name===keep)?keep:(d?d.name:""); fillExp(); }
+function defaultExp(){ if(lang==="ar") return femAr(); const en=VOICES.filter(isEn); const c=$("vvoice").value;
+  const o=en.filter(v=>v.name!==c); return o.find(v=>vgen(v)==="f"&&/en-GB/i.test(v.lang))||o.find(v=>vgen(v)==="f"&&/en-US/i.test(v.lang))||o.find(v=>vgen(v)==="f")||o.find(v=>/en-US/i.test(v.lang)&&v.localService)||o.find(v=>/en-US/i.test(v.lang))||o.find(v=>v.localService)||o[0]||defaultEn(); }
+function fillExp(){ const sel=$("vexp"); if(!sel) return; const list=VOICES.filter(lang==="ar"?isAr:isEn); const d=defaultExp(); const keep=EXP_PREF[lang];
+  sel.innerHTML=list.length?list.map(v=>`<option value="${esc(v.name)}">${esc(v.name)}${gmark(v)} (${esc(v.lang)})${d&&v.name===d.name?" ★":""}</option>`).join(""):`<option value="">${esc(t().novoice)}</option>`;
+  sel.value=list.some(v=>v.name===keep)?keep:(d?d.name:""); }
 if(synth){ loadVoices(); try{ synth.addEventListener?synth.addEventListener("voiceschanged",loadVoices):(synth.onvoiceschanged=loadVoices); }catch(e){}
   let tries=0; const poll=setInterval(()=>{ const had=VOICES.length; voicesNow(); if(VOICES.length!==had) fillVoices(); if(VOICES.length||++tries>60) clearInterval(poll); },250); }
-function pickVoice(arabic){ voicesNow();
+function pickVoice(arabic,role){ voicesNow();
+  if(role==="exp"){ const w=$("vexp").value; const v=VOICES.find(x=>x.name===w&&(arabic?isAr(x):isEn(x))); if(v) return v; if(arabic) return femAr(); const de=defaultExp(); if(de&&isEn(de)) return de; }
   if(arabic) return defaultAr();
   const want=$("vvoice").value; return VOICES.find(x=>x.name===want&&isEn(x)) || defaultEn(); }
-function speak(text,force,onDone){
+/* spoken form only: م = متر, abbreviations letter by letter, ranges as "from … to …" */
+const sayable=(x,arabic)=>String(x)
+  .replace(/Jury Member-in-Charge\s*\(JMIC\)/g,"Jury Member in Charge").replace(/Jury Member-in-Charge/g,"Jury Member in Charge")
+  .replace(/\s*\(JMIC\)/g,arabic?"":" (Jury Member in Charge)").replace(/\bJMIC\b/g,"Jury Member in Charge")
+  .replace(/\bCROs\b/g,"C R Os").replace(/\bCRO\b/g,"C R O").replace(/\bEST\b/g,"E S T").replace(/\bFOP\b/g,"F O P").replace(/\bDNS\b/g,"D N S")
+  .replace(/(\d+)\s*[-–—]\s*(\d+)/g,arabic?"من $1 إلى $2":"$1 to $2")
+  .replace(/([0-9٠-٩]+)\s*م(?![\u0600-\u06FF])/g,arabic?"$1 متر":"$1م");
+function speak(text,force,onDone,role){
   if(!synth||!text||(!SOUND&&!force)) return;
-  const parts=String(text).split(/(?<=[.!?؟…])(?<!\bNO\.)\s+/).map(x=>x.trim()).filter(Boolean);
+  const segs=Array.isArray(text)?text:[{t:text,r:role||"cmd"}]; const parts=[];
+  segs.forEach(sg=>{ if(!sg.t) return; String(sg.t).split(/(?<=[.!?؟…])(?<!\bNO\.)\s+/).map(x=>x.trim()).filter(Boolean).forEach(x=>parts.push({t:x,r:sg.r||"cmd"})); });
   const rate=[1,.8,1.2][$("vrate").selectedIndex]||1;
-  const go=()=>{ try{ window.__rfpmU=[]; parts.forEach(pt=>{ const arabic=/[\u0600-\u06FF]/.test(pt); const v=pickVoice(arabic); const u=new SpeechSynthesisUtterance(pt);
+  const go=()=>{ try{ window.__rfpmU=[]; parts.forEach(P=>{ const pt=P.t; const arabic=/[\u0600-\u06FF]/.test(pt); const v=pickVoice(arabic,P.r); const u=new SpeechSynthesisUtterance(sayable(pt,arabic));
       if(v){u.voice=v;u.lang=v.lang;} else u.lang=arabic?"ar":"en-GB"; u.rate=rate; u.volume=1;
       const hk=ANIM.hooks; if(hk){ if(/READY[.!]?$/.test(pt)) u.onstart=hk.ready; else if(/^ATTENTION[.!]?$/.test(pt)){ u.onstart=hk.attStart; u.onend=hk.attEnd; } } window.__rfpmU.push(u); synth.speak(u); });
       if(onDone&&window.__rfpmU.length){ const lu=window.__rfpmU[window.__rfpmU.length-1]; const prev=lu.onend; lu.onend=e=>{ prev&&prev(e); onDone(); }; } if(synth.paused&&synth.resume) synth.resume(); }catch(e){} };
   try{ if(synth.speaking||synth.pending){ synth.cancel(); setTimeout(go,80); } else go(); }catch(e){}
 }
 function speakStep(){ if(!VOICE_ON||!SOUND) return; const st=STEPS[I]; const rp=reportOf(st); const cmds=(st.cmds||[]).filter(c=>c.c!==rp).map(c=>c.c).join(". ");
-  const txt=$("vmode").selectedIndex===1?(cmds||L(st.title)):(L(st.title)+". "+L(st.desc).replace(/\{(\d)\}/g,"$1")+(cmds?". "+cmds:"")); speak(txt); }
+  const exp=L(st.title)+". "+L(st.desc).replace(/\{(\d)\}/g,"$1");
+  if($("vmode").selectedIndex===1) speak(cmds?[{t:cmds,r:"cmd"}]:[{t:L(st.title),r:"exp"}]); else speak([{t:exp,r:"exp"},{t:cmds,r:"cmd"}]); }
 $("bvoice").onclick=()=>{ if(!SOUND){ toggleSound(); return; } VOICE_ON=!VOICE_ON; if(VOICE_ON) speakStep(); else {try{synth&&synth.cancel()}catch(e){}} render(false); };
 if(!synth){ $("bvoice").disabled=true; }
 
@@ -1200,7 +1223,7 @@ function penSpeech(it){
 let PENSND=true; try{ PENSND=localStorage.getItem("rfpm2-pensound")!=="0"; }catch(e){}
 function sayPen(it){
   if(!synth||!PENSND) return;
-  speak(penSpeech(it),true);
+  speak(penSpeech(it),true,null,"exp");
 }
 function renderPen(){
   const tt=t();
@@ -1383,7 +1406,7 @@ function renderCase(){
 }
 $("cprev").onclick=()=>{CI--;renderCase()}; $("cnext").onclick=()=>{CI++;renderCase()};
 $("crestart").onclick=()=>{CI=0;CANS={};for(const k in CORD)delete CORD[k];renderCase()};
-$("clisten").onclick=()=>{ if(!SOUND){ SOUND=true; try{localStorage.setItem("rfpm2-sound","1")}catch(e){} render(false); renderCase(); } const c=CASES[CI]; speak(L(c.h)+". "+L(c.x)+" "+L(c.q)+" "+caseOrder(CI).map((k,pos)=>(pos+1)+": "+L(c.o[k])).join(". "));};
+$("clisten").onclick=()=>{ if(!SOUND){ SOUND=true; try{localStorage.setItem("rfpm2-sound","1")}catch(e){} render(false); renderCase(); } const c=CASES[CI]; speak(L(c.h)+". "+L(c.x)+" "+L(c.q)+" "+caseOrder(CI).map((k,pos)=>(pos+1)+": "+L(c.o[k])).join(". "),false,null,"exp");};
 
 /* ================= wiring ================= */
 function setTab(k){ ["sim","cases","pen"].forEach(x=>{ $("tab-"+x).setAttribute("aria-selected",k===x); $("view-"+x).hidden=k!==x; }); if(k!=="sim"){stopPlay();closeTrainer();} try{synth&&synth.cancel()}catch(e){} if(k==="cases") renderCase(); if(k==="pen") renderPen(); }
@@ -1397,7 +1420,8 @@ $("sp1").onclick=()=>{SPEED=1;render(false)}; $("sp2").onclick=()=>{SPEED=2;rend
 $("scen").onchange=e=>newScenario(+e.target.value);
 function restart(){ if(PAUSE.on) clearPause(); stopPlay(); closeTrainer(); $("gate").hidden=true; GATE_OK=false; try{synth&&synth.cancel()}catch(e){} go(0,false); }
 $("bstart").onclick=restart;
-$("vmode").onchange=()=>speakStep(); $("vvoice").onchange=e=>{ VOICE_PREF=e.target.value; try{localStorage.setItem("rfpm2-voice",VOICE_PREF)}catch(x){} speak("ATTENTION"); }; $("vrate").onchange=()=>speakStep();
+$("vmode").onchange=()=>speakStep(); $("vvoice").onchange=e=>{ VOICE_PREF=e.target.value; try{localStorage.setItem("rfpm2-voice",VOICE_PREF)}catch(x){} fillExp(); speak("ATTENTION"); };
+$("vexp").onchange=e=>{ EXP_PREF[lang]=e.target.value; try{localStorage.setItem("rfpm2-expvoice",JSON.stringify(EXP_PREF))}catch(x){} speak(lang==="ar"?"هذا هو صوت الشرح.":"This is the explanation voice.",false,null,"exp"); }; $("vrate").onchange=()=>speakStep();
 function applyNames(){ computeNames(); saveNames(); rebuild(true); render(false); }
 function renderNames(){ const tt=t(); const box=$("names"); box.innerHTML="";
   $("usenames").checked=USE_NAMES; $("usenamesl").textContent=tt.usenames; $("namespanel").hidden=!USE_NAMES;
@@ -1465,7 +1489,7 @@ function toggleFS(){ try{ if(document.fullscreenElement) document.exitFullscreen
 $("fsbtn").onclick=toggleFS;
 function toggleSound(){ SOUND=!SOUND; try{localStorage.setItem("rfpm2-sound",SOUND?"1":"0")}catch(e){}
   if(!SOUND){ VOICE_ON=false; try{synth&&synth.cancel()}catch(e){} }
-  else { VOICE_ON=true; beep(880,.08); if(!$("view-cases").hidden){ const c=CASES[CI]; speak(L(c.h)+". "+L(c.x)+" "+L(c.q)); } else speakStep(); }
+  else { VOICE_ON=true; beep(880,.08); if(!$("view-cases").hidden){ const c=CASES[CI]; speak(L(c.h)+". "+L(c.x)+" "+L(c.q),false,null,"exp"); } else speakStep(); }
   render(false); renderCase(); }
 $("sndbtn").onclick=toggleSound;
 document.addEventListener("fullscreenchange",()=>{ $("fsbtn").textContent=document.fullscreenElement?t().fsx:t().fs; setTimeout(()=>renderField(false),120); });
