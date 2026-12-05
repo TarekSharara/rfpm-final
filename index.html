@@ -21,6 +21,12 @@ body[dir="rtl"] #results tr.justout td:first-child,body[dir="rtl"] #board tr.jus
 #results tr.tie td:first-child,#board tr.tie td:first-child{box-shadow:inset 4px 0 0 #F5A623}
 body[dir="rtl"] #results tr.tie td:first-child,body[dir="rtl"] #board tr.tie td:first-child{box-shadow:inset -4px 0 0 #F5A623}
 @media (prefers-reduced-motion:reduce){#results tr.tie td,#board tr.tie td{animation:none; background:color-mix(in srgb, #F5A623 35%, var(--panel))}}
+#results td.pen{background:rgba(217,59,54,.12);color:#B3261E;font-weight:700}
+#results td.pen sup{font-size:9px;margin-inline-start:2px;font-weight:700;white-space:nowrap}
+.penlist{margin-top:8px}.penlist:empty{display:none}.penlist b{color:#B3261E}.penlist div{padding:2px 0;border-top:1px dashed var(--line)}
+.irrbox{border:1px solid var(--line);border-radius:10px;padding:6px 10px}.irrbox summary{cursor:pointer;font-weight:700}
+.irrbox select{max-width:100%}.irrlist{margin:6px 0 0;padding-inline-start:18px}.irrlist li{margin:3px 0}.irrlist button{margin-inline-start:6px;padding:0 8px}
+.irrlist .na{color:var(--muted);text-decoration:line-through}
 </style>
 </head><body>
 <title>25m Rapid Fire Pistol Men Final Simulator</title>
@@ -32,15 +38,12 @@ body[dir="rtl"] #results tr.tie td:first-child,body[dir="rtl"] #board tr.tie td:
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="RFPM Final">
 <meta name="author" content="T.SHARARA">
-<meta name="designer" content="First design by: Ahmed MURAD; Finalized by: Tarek SHARARA">
+<meta name="designer" content="First design: Ahmed MURAD · Final version: Tarek SHARARA">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAGnUlEQVR4nO2dPXLcOBCF4a29h5U58wFWga+zOpHO40AXcOZMR3HAKhbLo9aAYP+81/O+UDUCgcaHBsgZAl++/vf/EOIj/qmugMBFcggTySFMJIcwkRzCRHIIE8khTCSHMJEcwkRyCBPJIUwkhzCRHMJEcggTySFMJIcwkRzCRHIIE8khTCSHMJEcwkRyCBPJIUwkhzD5t7oCNby/vZ76/NPzS1BNkPnyCG+8nVVhhkfQpa0cEUJYdBWlmxyZTtzSzJImctQ6cUsPS+jlQNPiCLsixHIga3GEVxFKOVi0OMKoCJkcjFoc4VKERg52LY6wKMLx+LyTGYOnOeiZgyWOa4CnEOjM0duMAd9AXDnAA+cFcjMRp5WceM2ndLT6pAEnR1xPeEUfv4ZeYMnhHvfocNNV+BRAcvgGOjPKvDX/HBQ5vOJbG9kerdiBkMMlpiABHY2aUy/H9VAixPGWBu0qfs7RIIIW1ytW/gikMnNcbDysFn/B28yyzMEbsrNcrGph/qjJHFcaTKTFX9C1Gve7lQ/hNWMQVr4gcywPIPfgztSk5KI5NblLthy1oQG5OWLxI1WOqqAAvg5J4QfBmuNKON7fXoNW+xdLplh/5GWOtVAuB5HiXdnkmJwlSY7MKFQ9GMisbY4fuNMKlxnLl0aeXzIyx0LUFkJW/k3ETk7lE6xCzBzUZgzUnl4gXI6EboMyY6NHq+Eyx9kxBGjGRoNtx2LXHNEBin7imf9EFUop4t0EEx4yHj+5drn3t1fAlDBJYOYIHQRV940J18VJHihrjmgznp5fXIK4Vs6pCuNkmig54taJCwPLPdwLZeIEZB6IzBH32mroKIzzAyR5EC9IPycnvttVYG+nLxKSOYKmWNiRV96EIDshppUZYM04e1GiNEMjxySFszXIQsERfzki5pTJMsu7p7A5EQmp7YJ0np/ffn349x+/vyfXBA3/J6Tui4OgtGE5cctZS3wrXLjYarLmOBWXn99+zZux8Pny2c0LZzncZz73Ak91s8s/WuDHqkPmmB+pFzt4/t97JI8yOfLD5zL03fPHXR5xC4YZHN9ldezUyaJmKgb+QAxaDi/ch3t+/iiBW46Z0RnUkTPFsq88POUAT5KPgG8X1GSOtCEVmv/TJpeqDIQ7rTxIHkJuJq4cd6GY0SkqaUEsx10S0n7v25bOcoiLSA5hIjmEieQQJpJDmEgOYSI5hElnORJ+Idz7R8jEciA/eN6hqKQFrhzUD57nQW5mjRxp4yk07afNKVXpx1MO5EHwIPh2Ae60MsPMkAoa3zPFUi84Brsck7j70fsmZQdaDscfcDt252RRJcdA+cJ6OuQCLn7k54zCuQk6c0wyH76LXTv/7+yrjQ1nOSL27fMtcNkP95yBH6sOmWOcHKk/fn8/1dNnP98jbYza/TlG9RYdG76bt1RtzjFf5jza2edR7ksX8J9WInayihhnEXRKG6PNmmOH7ow3ZGjkAN/oE3yb1DVC5AjaIxHWj/ImBAnXdkG6BTd6mPabSo5ATCtxOTm08+KOcABxLkqOuCG74EfEvn04h3v0P6kpeor1UmStnPKNqtcgPh0y4QDA/MvhJKRBvSB9en5ZPrHxWMjkJ9cgunG9Jfwse/yjZeOgPlR24Kw5dtACtEwDy8PlSOg8QD96tBouc4zVY2MjarJG9MGzaYSvOTbS+rs2yml1zhkMiJljo+pA8mUYbf6cpMwx0js7M+jJlUwbAHlyjIpYRCuSX7fM1Ig7rexc6eCIg+xdSkaeTXZSM8dIf+btdXWQaiSvqLLlGEihKXljEaf5dymQY1AFyBeuhhOsOY5QTNUWdJWvyRzjcqS4UghpY1lPhyQahaRmjMLMsQFy+xAEe+uK1xzXGw+bQtjNGOWZY8Olg8tDudOmORByDL8EUBvTHq3YQZFjeE8QmfHlrfnnAMkxAhYQdG+84Zgx0OQYkQtMr7jj19ALODlG1g0I2suJaGYMTDk2YO9R3QHUYgP3uxXYkPmC3ExcOQZ24FwAbyDutHKk3xQDrsUGdObYoQjlPCzN4cgcO+wphEWLDTI5NhgV4dJig1KODRZFGLXYIJZjA1kRXi026OXYQFOEXYuNJnLsML5IDUs3OXYo3pUFp60cRyJE6SrEkYeQ45Y2m0uF8qByiBk4Hp+LEiSHMJEcwkRyCBPJIUwkhzCRHMJEcggTySFMJIcwkRzCRHIIE8khTCSHMJEcwkRyCBPJIUwkhzCRHMJEcggTySFMJIcwkRzCRHIIkz8QEiJqN8aAxgAAAABJRU5ErkJggg==">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@600;700&display=swap">
 <style>
 /* Layout: field card + step panel side by side; results card, rule cards and source note full width below. */
 :root{
@@ -48,9 +51,9 @@ body[dir="rtl"] #results tr.tie td:first-child,body[dir="rtl"] #board tr.tie td:
   --accent:#E0613A; --accent-ink:#FFFFFF; --navy:#1F3A68; --navy-ink:#FFFFFF;
   --field:#3D69B0; --field2:#33599A; --fp:#1F3A68; --wait:#F2C4AE; --ammo:#D9E4F2; --ammo-ink:#1F3A68; --target:#FFFFFF;
   --hit:#2FB463; --miss:#D93B36; --good:#1E8E4E; --bad:#C2332E; --warn:#B86A00;
-  --f-body:"IBM Plex Sans Arabic", "SF Arabic", "Geeza Pro", "Noto Sans Arabic", Arial, "Segoe UI", sans-serif;
-  --f-disp:"Reem Kufi", "IBM Plex Sans Arabic", "SF Arabic", "Geeza Pro", "Noto Sans Arabic", Arial, sans-serif;
-  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, "Roboto Mono", Consolas, monospace;
+  --f-body:system-ui, -apple-system, "Segoe UI", "SF Arabic", "Geeza Pro", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+  --f-disp:system-ui, -apple-system, "Segoe UI", "SF Arabic", "Geeza Pro", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+  --f-mono:ui-monospace, "SF Mono", Menlo, "Roboto Mono", Consolas, monospace;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#0F141C; --panel:#171E2A; --panel2:#1D2533; --ink:#E7ECF3; --muted:#9AA6B6; --line:#2A3445;
@@ -287,8 +290,7 @@ input[type="checkbox"]{width:20px; height:20px; accent-color:var(--accent)}
       <h1 id="h1"></h1>
       <p class="lead" id="lead"></p>
       <p class="byline" id="byline"></p>
-      <p class="designer" id="designer">First design by: Ahmed MURAD
-Finalized by: Tarek SHARARA</p>
+      <p class="designer" id="designer">First design: Ahmed MURAD · Final version: Tarek SHARARA</p>
     </div>
     <div class="hdr-side">
       <div class="row"><button class="langbtn" id="dlbtn"></button><button class="langbtn" id="sndbtn" aria-pressed="true"></button><button class="langbtn" id="fsbtn" hidden></button><button class="langbtn" id="langbtn"></button></div>
@@ -387,6 +389,7 @@ body[dir="rtl"] .resrow .boardcard{order:0}
           <div class="card rescard">
             <div class="row" style="justify-content:space-between"><h2 id="resh"></h2><span class="small" id="ressub"></span></div>
             <div class="tw"><table id="results"></table></div>
+            <div class="penlist small" id="penlist"></div>
           </div>
           <div class="card boardcard">
             <div class="row" style="justify-content:space-between"><h2 id="boardh"></h2><span class="small" id="boardsub"></span></div>
@@ -425,6 +428,14 @@ body[dir="rtl"] .resrow .boardcard{order:0}
           <div class="row"><span class="small" id="vcmdl" style="min-width:7.5em"></span><select class="grow" id="vvoice" aria-label="Commands voice"></select></div>
           <div class="row"><span class="small" id="vexpl" style="min-width:7.5em"></span><select class="grow" id="vexp" aria-label="Explanation voice"></select></div>
           <div class="row"><select class="grow" id="scen" aria-label="Scenario"></select></div>
+          <div class="row"><select class="grow" id="tbsel" aria-label="Tie 8th-5th"></select></div>
+          <div class="row"><span class="small" id="vnote"></span></div>
+          <details class="irrbox" id="irrbox"><summary id="irrsum"></summary>
+            <p class="small" id="irrhelp" style="margin:6px 0"></p>
+            <div class="row"><select id="irrn" aria-label="Athlete"></select><select id="irrs" aria-label="Series"></select></div>
+            <div class="row"><select class="grow" id="irrk" aria-label="Irregularity"></select><button class="btn" id="irradd"></button></div>
+            <ul class="irrlist small" id="irrlist"></ul>
+          </details>
           <p class="small" id="scennote" style="margin:0"></p>
           <p class="small kbd" id="kbdhint" style="margin:0"></p>
           <div class="namesopt">
@@ -467,8 +478,7 @@ body[dir="rtl"] .resrow .boardcard{order:0}
   <div class="infos" id="infos"></div>
   <p class="src" id="src"></p>
   <p class="src byline-foot" id="bylinefoot"></p>
-  <p class="src" id="designerfoot" style="margin-top:-12px; white-space:pre-line">First design by: Ahmed MURAD
-Finalized by: Tarek SHARARA</p>
+  <p class="src" id="designerfoot" style="margin-top:-12px; white-space:pre-line">First design: Ahmed MURAD · Final version: Tarek SHARARA</p>
 </div>
 
 <script>
@@ -495,8 +505,8 @@ ar:{eyebrow:"المسدس السريع 25م رجال · نهائي ISSF · 8 م�
  step:"الخطوة",of:"من",cmdcap:"أوامر رئيس ضباط الميدان (CRO) وتوقيتها",nocmd:"لا يوجد أمر في هذه الخطوة",train:"⏱ تدريب رئيس ضباط الميدان بالزمن الحقيقي من هنا",
  sayAt:"عند الصفر قل:",sayNow:"قل الآن",wait:"انتظر",pause:"إيقاف مؤقت",resume:"استئناف",nextStage:"المرحلة التالية",close:"إغلاق",auto:"أكمل التالي تلقائياً",beep:"تنبيه صوتي",
  prev:"→ السابق",next:"التالي ←",play:"▶ تشغيل",stop:"■ إيقاف",pauseB:"❚❚ إيقاف مؤقت",resumeB:"▶ استئناف",speed:"السرعة",quizme:"اختبرني قبل كل خطوة",
- voiceOn:"🔊 تشغيل الشرح الصوتي",voiceOff:"🔇 إيقاف الشرح الصوتي",vmode:["الشرح والأوامر","الأوامر فقط"],vrate:["قراءة عادية","قراءة بطيئة","قراءة سريعة"],novoice:"الصوت الافتراضي للجهاز",vcmd:"صوت الأوامر",vexp:"صوت الشرح",
- scen:["سيناريو نتائج جديد…","تعادل يُحسم برقم البداية (8–5)","رمي فض تعادل على المركز الرابع","رمي فض تعادل على البرونزية","رمي فض تعادل بعد المجموعة 8 (الذهبية)"],fromStart:"↺ إعادة من البداية",
+ voiceOn:"🔊 تشغيل الشرح الصوتي",voiceOff:"🔇 إيقاف الشرح الصوتي",vmode:["الشرح والأوامر","الأوامر فقط"],vrate:["قراءة عادية","قراءة بطيئة","قراءة سريعة"],novoice:"الصوت الافتراضي للجهاز",irrsum:"⚠ إضافة مخالفة أو عقوبة",irrhelp:"اختر الرامي والمجموعة ونوع المخالفة. تُطبَّق العقوبة على النتيجة، ويعلن رئيس ضباط الميدان الإصابات ثم المخالفة ثم المجموع بعد الخصم.",irradd:"إضافة",irrser:"المجموعة",irrath:"الرامي",irrnone:"لا توجد مخالفات مضافة.",irrna:"لم تُطبَّق: الرامي خرج قبل هذه المجموعة",penh:"العقوبات المطبّقة",tbopts:["تعادل 8–5: الأقل رقم بداية يفوز","تعادل 8–5: الأعلى رقم بداية يفوز"],vsame:"صوت واحد للأوامر والشرح: تم تغيير طبقة الصوت ليبدوا مختلفين.",vok:"صوتان: رجل للأوامر وامرأة للشرح.",noar:"لا يوجد صوت عربي على هذا الجهاز: الشرح العربي يظهر مكتوباً فقط.",vcmd:"صوت الأوامر",vexp:"صوت الشرح",
+ scen:["سيناريو نتائج جديد…","تعادل يُحسم برقم البداية (8–5)","رمي فض تعادل على المركز الرابع","رمي فض تعادل على البرونزية","رمي فض تعادل بعد المجموعة 8 (الذهبية)","مخالفات وعقوبات أثناء النهائي"],fromStart:"↺ إعادة من البداية",
  names:"أسماء المتأهلين (اختياري)",usenames:"استخدام أسماء المتأهلين",nameshelp:"اكتب اسم العائلة لكل رامٍ حسب رقم البداية في النهائي (1 = الأعلى في التأهيل). الدولة اختيارية. رئيس ضباط الميدان ينادي اسم العائلة، والاسم يظهر في الملعب ولوحة النتائج.",pasteph:"أو الصق القائمة هنا، اسم في كل سطر بالترتيب:\nMUELLER GER\nPETER GER\n…",fill:"تعبئة من القائمة",clearn:"مسح الأسماء",famph:"اسم العائلة",nocph:"الدولة",board:"لوحة النتائج",boardsub:"إصابة / إخفاق · آخر مجموعة",res:"كارت النتائج الكامل",ressub:"إصابات كل مجموعة، يتحدث مع كل خطوة",
  col:{rk:"المركز",sh:"الرامي",last:"آخر مجموعة",tot:"المجموع",st:"الحالة",so:"فض تعادل"},
  st:{elimNow:"أُقصي الآن",fp:"على النقطة",shoot:"يرمي",wait:"انتظار",line:"على الخط",ammo:"منطقة الذخيرة",out:"أُقصي",g:"ذهبية",s:"فضية",b:"برونزية"},
@@ -509,13 +519,13 @@ ar:{eyebrow:"المسدس السريع 25م رجال · نهائي ISSF · 8 م�
 en:{eyebrow:"25m Rapid Fire Pistol Men · ISSF Final · 8 series × 5 shots in 4 seconds",h1:"Rapid Fire Pistol Final Simulator",
  lead:"Follow the eight finalists between the Ammunition Area, the Waiting Area and the firing point, step by step, with the CRO command and the reason for every move.",
  dl:"⬇ Save for offline use",dlt:"Saves a complete copy of the simulator to your device. Open it any time without a connection.",dlok:"✓ Saved — open the file from Downloads",dlloc:"⬇ Save another copy",snd1:"🔊 Sound: on",snd0:"🔇 Sound: off",snd1t:"Sound on",snd0t:"Sound off",fs:"⛶ Full screen",fsx:"⛶ Exit full screen",kbd:"Keyboard: <kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>Space</kbd> play/stop · <kbd>K</kbd> pause/resume · <kbd>T</kbd> CRO trainer · <kbd>F</kbd> full screen · <kbd>L</kbd> language · <kbd>M</kbd> sound · <kbd>S</kbd> save for offline · <kbd>R</kbd> restart",
- by:"T.SHARARA",byf:"© T.SHARARA",des:"First design by: Ahmed MURAD\nFinalized by: Tarek SHARARA",
+ by:"T.SHARARA",byf:"© T.SHARARA",des:"First design: Ahmed MURAD · Final version: Tarek SHARARA",
  lang:"العربية",ph:["Entry & sighting","Pairs · series 1–3","Single · series 4–8"],tabSim:"Simulator",tabCases:"Judging cases",tabPen:"Irregularities & penalties",penh:"Irregularities and penalties in the Final",pensub:"With the ISSF rule number",penSearch:"Search: OT, malfunction, coach, 6.17.4 n…",penAll:"All",penNone:"No matches.",penShow:"Show all penalties",penHide:"Hide penalties",penTap:"Tap any irregularity to reveal the penalty. The ruling is read aloud while the irregularities sound is on; the main sound button does not affect it.",penSay:"🔊 Listen again",penSnd1:"🔊 Irregularities sound: on",penSnd0:"🔇 Irregularities sound: off",penRule:"Rule",pennote:"In a Final a deduction is taken from the series where the violation occurred, and no score below zero is recorded (6.17.1.5). Violations before the first MATCH shot come off the first hits (6.17.4 d). Anything not covered is decided by the Jury under the General Technical Rules (6.17.1.14 t, u).",
  step:"Step",of:"of",cmdcap:"CRO commands and timing",nocmd:"No command in this step",train:"⏱ Train as CRO in real time from here",
  sayAt:"At zero, say:",sayNow:"Say now",wait:"Wait",pause:"Pause",resume:"Resume",nextStage:"Next stage",close:"Close",auto:"Continue automatically",beep:"Sound cue",
  prev:"← Back",next:"Next →",play:"▶ Play",stop:"■ Stop",pauseB:"❚❚ Pause",resumeB:"▶ Resume",speed:"Speed",quizme:"Quiz me before each step",
- voiceOn:"🔊 Play narration",voiceOff:"🔇 Stop narration",vmode:["Explanation and commands","Commands only"],vrate:["Normal speed","Slow","Fast"],novoice:"Device default voice",vcmd:"Commands voice",vexp:"Explanation voice",
- scen:["New random results…","Tie decided by start number (8th–5th)","Shoot-off for 4th place","Shoot-off for bronze","Shoot-off after series 8 (gold)"],fromStart:"↺ Restart",
+ voiceOn:"🔊 Play narration",voiceOff:"🔇 Stop narration",vmode:["Explanation and commands","Commands only"],vrate:["Normal speed","Slow","Fast"],novoice:"Device default voice",irrsum:"⚠ Add an irregularity or penalty",irrhelp:"Choose the athlete, the series and the irregularity. The penalty is applied to the score, and the CRO announces the hits, then the irregularity, then the reduced total.",irradd:"Add",irrser:"Series",irrath:"Athlete",irrnone:"No irregularities added.",irrna:"not applied: the athlete was out before this series",penh:"Penalties applied",tbopts:["8th–5th tie: lower start number wins","8th–5th tie: higher start number wins"],vsame:"One voice for commands and explanations: the pitch is changed so they sound different.",vok:"Two voices: a man for commands, a woman for explanations.",noar:"No Arabic voice on this device: Arabic explanations are shown as text only.",vcmd:"Commands voice",vexp:"Explanation voice",
+ scen:["New random results…","Tie decided by start number (8th–5th)","Shoot-off for 4th place","Shoot-off for bronze","Shoot-off after series 8 (gold)","Irregularities and penalties during the Final"],fromStart:"↺ Restart",
  names:"Finalists' names (optional)",usenames:"Use finalists' names",nameshelp:"Enter each athlete's family name by Final Start Number (1 = best qualification rank). Country code is optional. The CRO calls the family name, and it shows on the field and the scoreboard.",pasteph:"Or paste the list here, one name per line in order:\nMUELLER GER\nPETER GER\n…",fill:"Fill from list",clearn:"Clear names",famph:"Family name",nocph:"NOC",board:"Scoreboard",boardsub:"Hit / miss · last series",res:"Full results card",ressub:"Hits per series, updated at every step",
  col:{rk:"Rank",sh:"Athlete",last:"Last series",tot:"Total",st:"Status",so:"Shoot-off"},
  st:{elimNow:"Eliminated now",fp:"At firing point",shoot:"Firing",wait:"Waiting",line:"At the line",ammo:"Ammunition Area",out:"Out",g:"Gold",s:"Silver",b:"Bronze"},
@@ -528,17 +538,83 @@ en:{eyebrow:"25m Rapid Fire Pistol Men · ISSF Final · 8 series × 5 shots in 4
 };
 const t=()=>T[lang];
 
+
+/* ================= irregularities that change the score (ISSF 2026) =================
+   ded = hits deducted from that series (never below 0, 6.17.1.5); mod = change to the shots; rep = series is repeated;
+   say = CRO wording after the hits, following the 2026 sheet pattern "NAME four hits. One Overtime Shot. Total three hits." */
+const IRRK={
+ late:{ded:2,s1:true,code:"LATE",say:"LATE REPORTING. TWO HITS PENALTY",rule:"6.17.1.3, 6.17.4 d",
+  lbl:{en:"Late reporting to the Preparation Area",ar:"التأخر في الحضور إلى منطقة الإعداد"},
+  note:{en:"{n} reported late to the Preparation Area (but within 10 minutes). For 25m events 2 hits are deducted from the first two hits of the Final, so from series 1.",ar:"تأخر {n} في الحضور إلى منطقة الإعداد (خلال 10 دقائق). في مسابقات 25م تُخصم إصابتان من أول إصابتين في النهائي، أي من المجموعة 1."}},
+ ot:{ded:1,code:"OT",say:"ONE OVERTIME SHOT",rule:"6.17.4 m",
+  lbl:{en:"Late shot after the 4 seconds (OT)",ar:"طلقة متأخرة بعد الثواني الأربع (OT)"},
+  note:{en:"{n} fires one shot after the 4 seconds. The shot is marked OT and 1 hit is deducted from this series. The CRO announces the hits, the overtime shot and the reduced total.",ar:"{n} أطلق طلقة بعد انتهاء الثواني الأربع. تُعلَّم الطلقة OT ويُخصم إصابة واحدة من هذه المجموعة. يعلن رئيس ضباط الميدان الإصابات ثم الطلقة المتأخرة ثم المجموع بعد الخصم."}},
+ unf:{ded:1,code:"OT",say:"ONE SHOT NOT FIRED IN TIME",rule:"6.17.4 m",mod:h=>{h[4]=false},
+  lbl:{en:"Shot not fired in time (only 4 targets)",ar:"طلقة لم تُطلق في الزمن (4 أهداف فقط)"},
+  note:{en:"{n} does not shoot at all five targets in time: the unfired shot is marked OT, counts as a miss and 1 hit is deducted from this series.",ar:"{n} لم يرمِ على الأهداف الخمسة في الزمن: تُعلَّم الطلقة غير المنفّذة OT وتُحتسب إخفاقاً ويُخصم إصابة واحدة من هذه المجموعة."}},
+ dbl:{ded:1,code:"2/1",say:"TWO SHOTS ON THE SAME TARGET. ONE HIT PENALTY",rule:"6.17.4 m",mod:h=>{const i=h.lastIndexOf(true); if(i>=0)h[i]=false;},
+  lbl:{en:"Two shots on the same target",ar:"طلقتان على نفس الهدف"},
+  note:{en:"{n} fires two shots on the same target: the second shot counts as a miss (one target is left without a shot) and 1 hit is deducted from this series.",ar:"{n} أطلق طلقتين على نفس الهدف: تُحتسب الطلقة الثانية إخفاقاً (يبقى هدف بلا طلقة) ويُخصم إصابة واحدة من هذه المجموعة."}},
+ early:{ded:1,code:"EARLY",say:"SHOT BEFORE THE GREEN LIGHT. ONE HIT PENALTY",rule:"6.17.1.14 j",mod:h=>{h[0]=false},
+  lbl:{en:"Shot after ATTENTION, before the green light",ar:"طلقة بعد ATTENTION وقبل الضوء الأخضر"},
+  note:{en:"{n} fires a shot after ATTENTION but before the green light. The series has started, so it is scored on the four remaining shots and 1 hit is deducted.",ar:"{n} أطلق طلقة بعد ATTENTION وقبل الضوء الأخضر. المجموعة بدأت، فتُحتسب على الطلقات الأربع المتبقية ويُخصم إصابة واحدة."}},
+ preatt:{ded:1,rep:true,code:"PRE",say:"SHOT BEFORE ATTENTION. ONE HIT PENALTY",rule:"6.17.1.14 j, 8.8.2.3",mod:h=>{h.fill(false)},
+  lbl:{en:"Accidental shot before ATTENTION (series repeated)",ar:"طلقة عرضية قبل ATTENTION (إعادة المجموعة)"},
+  note:{en:"{n} fires a shot accidentally before ATTENTION, so the series has not started. The shot does not count, {n} must not continue and reports to the Range Officer as for a malfunction. He fires the series after the others, and 1 hit is deducted from the repeated series.",ar:"{n} أطلق طلقة عرضية قبل ATTENTION، أي قبل بدء المجموعة. لا تُحتسب الطلقة، ولا يكمل {n} بل يبلغ ضابط الميدان كما في العطل، ثم يرمي المجموعة بعد الآخرين ويُخصم إصابة واحدة من المجموعة المعادة."}},
+ ready:{ded:2,code:"RP",say:"READY POSITION VIOLATION. TWO HITS PENALTY",rule:"6.17.4 n, 8.7.2, 8.7.3",
+  lbl:{en:"Ready position violation (green card)",ar:"مخالفة وضع الاستعداد (بطاقة خضراء)"},
+  note:{en:"{n} raises his arm too soon (or does not lower it enough). At least two Competition Jury Members give a sign: 2 hits are deducted from this series, with a green card and no warning in a Final. A second violation means disqualification.",ar:"{n} رفع ذراعه مبكراً (أو لم يُنزلها بما يكفي). يُشير عضوان على الأقل من لجنة الحكام: يُخصم إصابتان من هذه المجموعة ببطاقة خضراء ودون إنذار في النهائي. المخالفة الثانية تعني الاستبعاد."}},
+ nam:{ded:2,code:"NAM",say:"NON-ALLOWABLE MALFUNCTION. TWO HITS PENALTY",rule:"6.17.4 o, 6.13.2.2",mod:h=>{h[3]=false;h[4]=false},
+  lbl:{en:"Non-allowable malfunction",ar:"عطل غير مسموح به"},
+  note:{en:"{n}'s pistol stops after 3 shots. The Range Officer finds a NON-ALLOWABLE malfunction (for example the safety was on or the pistol was not loaded properly): no repeat, and 2 hits are deducted from this series.",ar:"توقف مسدس {n} بعد 3 طلقات. يقرر ضابط الميدان أن العطل غير مسموح به (مثلاً الأمان مفعّل أو لم يُعمَّر المسدس بشكل صحيح): لا إعادة، ويُخصم إصابتان من هذه المجموعة."}},
+ am:{rep:true,code:"AM",rule:"6.17.4 o, 6.13.2.1",mod:h=>{h[3]=false;h[4]=false},
+  lbl:{en:"Allowable malfunction (series repeated)",ar:"عطل مسموح به (إعادة المجموعة)"},
+  note:{en:"A cartridge fails to fire in {n}'s pistol after 3 shots. The Range Officer finds an ALLOWABLE malfunction: {n} repeats the series immediately while the others stand by. He has 20 seconds to be ready and receives the score of the repeat series. Only one malfunction may be claimed in a Final; a further one is never repeated.",ar:"لم تنطلق طلقة في مسدس {n} بعد 3 طلقات. يقرر ضابط الميدان أن العطل مسموح به: يعيد {n} المجموعة فوراً بينما ينتظر الآخرون، ولديه 20 ثانية ليكون جاهزاً، وتُحتسب نتيجة المجموعة المعادة. يُسمح بادعاء عطل واحد فقط في النهائي، ولا تُعاد أي مجموعة بعد ذلك."}},
+ am2:{code:"AM2",say:"SECOND MALFUNCTION. NO REPEAT",rule:"6.17.4 o",mod:h=>{h[3]=false;h[4]=false},
+  lbl:{en:"Further malfunction, allowable (no repeat)",ar:"عطل إضافي مسموح به (بدون إعادة)"},
+  note:{en:"{n} already had his one malfunction. This further malfunction is ALLOWABLE, so there is no repeat and only the hits displayed count (the two unfired shots are misses). If it were NON-ALLOWABLE, 2 hits would also be deducted.",ar:"سبق أن حصل {n} على عطله الوحيد. هذا العطل الإضافي مسموح به، فلا إعادة وتُحتسب الإصابات الظاهرة فقط (الطلقتان غير المنفذتين إخفاق). لو كان غير مسموح به لخُصم إصابتان أيضاً."}},
+ zero:{rep:true,code:"RF",rule:"6.17.1.8 b, c",mod:h=>{const i=h.indexOf(true); if(i>=0)h[i]=false;},
+  lbl:{en:"Unexpected zero / shot not registered (refire)",ar:"صفر غير متوقع / طلقة لم تُسجَّل (إعادة)"},
+  note:{en:"{n} complains that a shot was not registered. The Jury (Jury Member-in-Charge, second Competition Jury Member and one RTS) finds no credible evidence of a miss, so {n} fires a new series and its score counts instead of the original series.",ar:"يشتكي {n} من أن طلقة لم تُسجَّل. لا تجد لجنة الحكام (عضو اللجنة المسؤول وعضو ثانٍ وعضو من RTS) دليلاً على الإخفاق، فيرمي {n} مجموعة جديدة تُحتسب نتيجتها بدلاً من المجموعة الأصلية."}},
+ extra:{ded:2,code:"X",say:"EXTRA SHOT. TWO HITS PENALTY",rule:"6.17.1.14 l, 8.8.2.1",
+  lbl:{en:"Extra (6th) shot fired",ar:"طلقة زائدة (السادسة)"},
+  note:{en:"{n} fires an extra shot in the series. The extra shot is nullified and 2 hits are deducted from the last correct series (this series).",ar:"{n} أطلق طلقة زائدة في المجموعة. تُلغى الطلقة الزائدة ويُخصم إصابتان من آخر مجموعة صحيحة (هذه المجموعة)."}},
+ dry:{ded:1,code:"DRY",say:"DRY FIRING. ONE HIT PENALTY",rule:"6.17.1.14 e, 6.17.4 q",
+  lbl:{en:"Dry firing outside the preparation time",ar:"رمي جاف خارج زمن الإعداد"},
+  note:{en:"{n} dry fires at the firing point outside the preparation time: 1 hit is deducted from this series. (Arm lifts are allowed in the Ammunition Area.)",ar:"{n} قام برمي جاف على نقطة الرمي خارج زمن الإعداد: يُخصم إصابة واحدة من هذه المجموعة. (رفع الذراع مسموح في منطقة الذخيرة.)"}},
+ coach:{ded:2,code:"CO",say:"COACH IN THE AMMUNITION AREA. TWO HITS PENALTY",rule:"6.17.4 p",
+  lbl:{en:"Coach helps with loading / touches ammunition",ar:"المدرب يساعد في التعمير / يلمس الذخيرة"},
+  note:{en:"{n}'s coach loads a magazine (or touches ammunition or equipment) in the Ammunition Area: a penalty of 2 first hits is applied to {n}'s score in this series.",ar:"مدرب {n} عمّر خزنة (أو لمس الذخيرة أو المعدات) في منطقة الذخيرة: تُطبّق عقوبة خصم أول إصابتين من نتيجة {n} في هذه المجموعة."}},
+ cv:{ded:2,code:"CV",say:"COACHING VIOLATION. TWO HITS PENALTY",rule:"6.12.5.5, 6.17.1.14 o",
+  lbl:{en:"Verbal coaching at the firing point, repeated",ar:"توجيه لفظي على نقطة الرمي، متكرر"},
+  note:{en:"{n}'s coach coaches verbally while {n} is at the firing point, after a first warning. 2 hits are deducted and the coach must leave the vicinity of the firing line. (Verbal coaching is allowed only in the Ammunition Area during loading.)",ar:"مدرب {n} يوجّهه لفظياً وهو على نقطة الرمي بعد إنذار أول. يُخصم إصابتان ويجب أن يبتعد المدرب عن خط الرمي. (التوجيه اللفظي مسموح فقط في منطقة الذخيرة أثناء التعمير.)"}},
+ protest:{ded:2,code:"PR",say:"PROTEST NOT UPHELD. TWO HITS PENALTY",rule:"6.17.1.13 d",
+  lbl:{en:"Protest not upheld",ar:"احتجاج غير مقبول"},
+  note:{en:"{n} (or his coach) raises his hand to protest. The Finals Protest Jury decides at once that the protest is not upheld: 2 hits are deducted from the series concerned. There is no appeal.",ar:"يرفع {n} (أو مدربه) يده للاحتجاج. تقرر لجنة احتجاجات النهائي فوراً رفض الاحتجاج: يُخصم إصابتان من المجموعة المعنية، ولا يجوز الاستئناف."}},
+ lie:{ded:2,code:"FI",say:"FALSE INFORMATION. TWO HITS PENALTY",rule:"6.12.6.1 c",
+  lbl:{en:"False information given to the Jury",ar:"إعطاء معلومات كاذبة للجنة الحكام"},
+  note:{en:"Asked about an incident, {n} knowingly gives false information: 2 hits are deducted (first two hits of the last series fired before he was questioned). In serious cases he may be disqualified.",ar:"عند سؤاله عن حادثة أعطى {n} معلومات كاذبة عن علم: يُخصم إصابتان (أول إصابتين من آخر مجموعة رماها قبل سؤاله). وفي الحالات الخطيرة يجوز استبعاده."}},
+ dsq:{dsq:true,code:"DSQ",say:"DISQUALIFIED",rule:"6.17.4 n, 6.17.1.14 h, 6.12.6.2 c, 6.12.6.3",
+  lbl:{en:"Disqualification (red card)",ar:"استبعاد (بطاقة حمراء)"},
+  note:{en:"{n} is disqualified by the Jury (red card), for example for a second ready position violation, a shot before the LOAD command or a serious safety violation. All his results are deleted and he is listed at the end of the results as DSQ; the others move up.",ar:"تستبعد لجنة الحكام {n} (بطاقة حمراء)، مثلاً لمخالفة ثانية لوضع الاستعداد، أو طلقة قبل أمر LOAD، أو مخالفة أمان خطيرة. تُحذف كل نتائجه ويُدرج في آخر قائمة النتائج DSQ، ويتقدم الآخرون."}}
+};
+const IRR_ORDER=["late","ot","unf","dbl","early","preatt","ready","nam","am","am2","zero","extra","dry","coach","cv","protest","lie","dsq"];
+const IRR_PRESET=[{n:6,s:1,k:"late"},{n:3,s:1,k:"ot"},{n:2,s:2,k:"am"},{n:5,s:2,k:"ready"},{n:1,s:2,k:"coach"},{n:8,s:3,k:"dbl"},{n:4,s:3,k:"early"},{n:7,s:3,k:"nam"}];
+
 /* ================= scenario plans ================= */
 const rnd=p=>Math.random()<p;
 function makePlan(){
-  const p={hits:{},so:{}};
+  const p={hits:{},so:{},rep:{},irr:[]};
   for(let n=1;n<=8;n++){
     const prob=0.82-(n-1)*0.012;
     p.hits[n]=[]; for(let s=0;s<=8;s++){const h=[];for(let k=0;k<5;k++)h.push(rnd(prob));p.hits[n].push(h);}
+    p.rep=p.rep||{}; p.rep[n]=[]; for(let s=0;s<=8;s++){const h=[];for(let k=0;k<5;k++)h.push(rnd(prob));p.rep[n].push(h);}
     p.so[n]=[]; for(let r=0;r<12;r++){const h=[];for(let k=0;k<5;k++)h.push(rnd(prob));p.so[n].push(h);}
   }
   return p;
 }
+let TB_LOW=true; try{ if(localStorage.getItem("rfpm2-tblow")==="0") TB_LOW=false; }catch(e){}
+const TBC=(a,b)=>TB_LOW?a-b:b-a;
 function planFor(kind){
   for(let i=0;i<6000;i++){
     const p=makePlan(); const ev=simulate(p,NAMES,true).events;
@@ -547,6 +623,7 @@ function planFor(kind){
     if(kind===2 && ev.some(e=>e.t==="so"&&e.place===4)) return p;
     if(kind===3 && ev.some(e=>e.t==="so"&&e.place===3)) return p;
     if(kind===4 && ev.some(e=>e.t==="so"&&e.place===1)) return p;
+    if(kind===5){ p.irr=IRR_PRESET.map(x=>({...x})); if(!simulate(p,NAMES,true).events.length) return p; }
   }
   return makePlan();
 }
@@ -555,31 +632,35 @@ function planFor(kind){
 const cnt=h=>h?h.filter(Boolean).length:0;
 const WORDS=["ZERO","ONE","TWO","THREE","FOUR","FIVE"];
 function simulate(plan,names,quick){
-  const A={}; for(let n=1;n<=8;n++) A[n]={no:n,status:"active",ser:{},so:[],soIdx:0,place:null,medal:null,last:null,elimOrder:null};
+  const A={}; for(let n=1;n<=8;n++) A[n]={no:n,status:"active",ser:{},so:[],soIdx:0,place:null,medal:null,last:null,elimOrder:null,ded:{},pen:{},dsq:false};
+  const IRR=(plan.irr||[]); const applied=IRR.map(()=>false);
   const steps=[], events=[]; let elimCount=0;
   const nm=n=>names[n-1];
   const act=()=>Object.values(A).filter(a=>a.status==="active");
-  const total=a=>Object.values(a.ser).reduce((x,h)=>x+cnt(h),0);
+  const net=(a,s)=>Math.max(0,cnt(a.ser[s])-(a.ded[s]||0));
+  const total=a=>a.dsq?0:Object.keys(a.ser).reduce((x,s)=>x+net(a,s),0);
   const pm=f=>{const m={};for(let n=1;n<=8;n++)m[n]=f(n);return m};
   let prevOut=new Set();
+  const STEPS_TMP=()=>steps[steps.length-1];
   function push(o){
     if(quick){steps.push(0);return}
     const outNow=Object.values(A).filter(a=>a.status!=="active").map(a=>a.no); o.newOut=outNow.filter(n=>!prevOut.has(n)); prevOut=new Set(outNow);
     const board={},res={};
-    for(let n=1;n<=8;n++){const a=A[n]; board[n]={status:a.status,place:a.place,medal:a.medal,last:a.last?a.last.slice():null,total:total(a),elimOrder:a.elimOrder};
-      res[n]={ser:Object.fromEntries(Object.entries(a.ser).map(([k,h])=>[k,cnt(h)])),so:a.so.map(cnt),total:total(a),place:a.place,status:a.status};}
+    for(let n=1;n<=8;n++){const a=A[n]; board[n]={status:a.status,place:a.place,medal:a.medal,last:a.last?a.last.slice():null,total:total(a),elimOrder:a.elimOrder,dsq:a.dsq};
+      res[n]={ser:a.dsq?{}:Object.fromEntries(Object.keys(a.ser).map(k=>[k,net(a,k)])),pen:a.dsq?{}:JSON.parse(JSON.stringify(a.pen)),so:a.so.map(cnt),total:total(a),place:a.place,status:a.status,dsq:a.dsq};}
     o.board=board; o.res=res; steps.push(o);
   }
   const names2=sh=>sh.map(nm).join(", ");
   const report=(sh,get)=>sh.map(n=>{const v=cnt(get(n));return `${nm(n)} – ${WORDS[v]} ${v===1?"HIT":"HITS"}`}).join(". ");
-  const fireStages=(sh,get,firstWait,firstLbl,noReport)=>[
+  const fireStages=(sh,get,firstWait,firstLbl,noReport,repSay)=>[
     {lbl:firstLbl||{ar:"جاهزية الأهداف",en:"Targets ready"},secs:firstWait,say:names2(sh)+" – READY",hint:firstWait===30?{ar:"30 ثانية بعد أمر التعمير، ثم نادِ أسماء العائلات.",en:"30 seconds after LOAD, then call the family names."}:firstWait===3?{ar:"بعد إعلان التعادل مباشرة نادِ أول رامٍ متعادل باسم عائلته؛ يُنادى المتعادلون واحداً واحداً.",en:"Right after the tie announcement, call the first tied athlete by family name; the tied athletes are called one by one."}:firstWait===5?{ar:"20 ثانية بعد ATTENTION للثنائي الأول، ثم نادِ أسماء العائلات.",en:"20 seconds after ATTENTION for the first pair, then call the family names."}:{ar:"انتظر إشارة المسؤول الفني أن الأهداف جاهزة، ثم نادِ الرماة.",en:"Wait for the Technical Officer's signal that the targets are ready, then call the athletes."}},
     {lbl:{ar:"الاستعداد",en:"Getting ready"},secs:20,say:"ATTENTION",hint:{ar:"بعد READY يضع الرامي الخزنة ويستعد. بعد 20 ثانية: ATTENTION وتضاء الأضواء الحمراء.",en:"After READY the athlete inserts the magazine and prepares. After 20 seconds: ATTENTION, red lights on."}},
     {lbl:{ar:"أضواء حمراء",en:"Red lights"},secs:7,say:null,light:"red",hint:{ar:"الرامي في وضع الاستعداد. الأضواء الخضراء بعد 7 ثوانٍ.",en:"Athlete in the READY position. Green lights after 7 seconds."}},
     {lbl:{ar:"الرماية",en:"Firing"},secs:4,say:null,light:"green",hint:{ar:"5 طلقات في 4 ثوانٍ.",en:"5 shots in 4 seconds."}},
     noReport
       ?{lbl:{ar:"إعادة ضبط الأهداف",en:"Target recycling"},secs:4,say:null,light:"red",hint:{ar:"لا تُعلن نتيجة مجموعة الاختبار.",en:"The sighting series score is not announced."}}
-      :{lbl:{ar:"إعادة ضبط الأهداف",en:"Target recycling"},secs:4,say:report(sh,get),light:"red",hint:{ar:"خلال 10–14 ثانية من الأحمر أعلن نتيجة المجموعة.",en:"During the 10–14 seconds of red light, report the score."}}
+      :repSay===null?{lbl:{ar:"إعادة ضبط الأهداف",en:"Target recycling"},secs:4,say:null,light:"red",hint:{ar:"لا إعلان حتى تُحسم الحالة (عطل أو شكوى).",en:"No announcement until the situation is resolved (malfunction or complaint)."}}
+      :{lbl:{ar:"إعادة ضبط الأهداف",en:"Target recycling"},secs:4,say:repSay!==undefined?repSay:report(sh,get),light:"red",hint:{ar:"خلال 10–14 ثانية من الأحمر أعلن نتيجة المجموعة.",en:"During the 10–14 seconds of red light, report the score."}}
   ];
   const cmdsFrom=stages=>stages.filter(s=>s.say).map(s=>({c:s.say,at:"+"+s.secs+"s"}));
   const BEFORE={ar:"قبل المباراة",en:"Before the match"};
@@ -629,10 +710,12 @@ function simulate(plan,names,quick){
     {ar:"بعد أن ينهي {1} و{2} و{3} و{4} مجموعة الاختبار ينادي رئيس ضباط الميدان الرماة 5 و6 و7 و8 لاتخاذ مواقعهم. يعود الأربعة إلى منطقة الذخيرة ويعمّرون حتى خزنتين. لا يوجد أمر تعمير بعد ذلك في النهائي. يتقدّم {5} و{6} إلى النقطة 1، و{7} و{8} إلى النقطة 2. يبدأ الإعداد بعد 20 ثانية.",en:"When {1}, {2}, {3} and {4} have finished sighting, the CRO calls athletes 5, 6, 7 and 8 to take their positions. The four return to the Ammunition Area and may load up to two magazines. There is no further LOAD command in the Final. {5} and {6} go to point 1, {7} and {8} to point 2. Preparation begins 20 seconds later."},"6.17.4 h","FOR FINALISTS NO. 5, 6, 7 AND 8: TAKE YOUR POSITIONS");
   prep([5,6,7,8],20);
   sight([5,7],[5,6,7,8],true); sight([6,8],[5,6,7,8],false);
+  const BRIEF={en:"The Final of the 25m Rapid Fire Pistol Men Event consists of eight series of five shots with Hit or Miss scoring (9.7 or higher counts as a Hit), each fired in a time of four seconds per series. For the first three series Finalists will shoot in pairs, two Finalists shooting at the same time. From the fourth series onwards all Finalists remaining will shoot individually and in succession. Eliminations of the lowest ranking Finalist begin after the 3rd series (8th and 7th places), and continue after every series until the Bronze medal (after 7th series) and the Silver and Gold medals (after 8th series) are decided. If there is a tie for the lowest ranking Finalist to be eliminated, for places 8th to 5th, the tie will be broken by Final Start number - "+(TB_LOW?"lower":"higher")+" number wins. If there is a tie for places 4th and Medals, the tied Finalists will fire additional tie-breaking series until the tie is broken.",
+    ar:"يتكوّن نهائي مسابقة المسدس السريع 25م للرجال من ثماني مجموعات، كل مجموعة خمس طلقات، بنظام الإصابة أو الإخفاق (9.7 فأكثر تُحتسب إصابة)، وتُرمى كل مجموعة في زمن أربع ثوانٍ. في المجموعات الثلاث الأولى يرمي اللاعبون في ثنائيات، لاعبان في الوقت نفسه. ومن المجموعة الرابعة يرمي جميع اللاعبين المتبقين بشكل فردي وبالتتابع. يبدأ إقصاء اللاعب صاحب أقل ترتيب بعد المجموعة الثالثة (المركزان الثامن والسابع)، ويستمر بعد كل مجموعة حتى تُحسم الميدالية البرونزية (بعد المجموعة السابعة) والميداليتان الفضية والذهبية (بعد المجموعة الثامنة). إذا وُجد تعادل على أقل ترتيب عند الإقصاء للمراكز من الثامن إلى الخامس، يُحسم التعادل برقم البداية في النهائي، ويفوز "+(TB_LOW?"الأقل":"الأعلى")+" رقماً. وإذا وُجد تعادل على المركز الرابع أو الميداليات، يرمي المتعادلون مجموعات إضافية لفض التعادل حتى يُحسم."};
   {const stg=[{lbl:{ar:"اتخاذ مواقع المباراة",en:"Match positions"},secs:5,say:null,hint:{ar:"20 ثانية بعد آخر ATTENTION في الاختبار يبدأ المعلق الشرح.",en:"20 seconds after the last sighting ATTENTION the Announcer starts the explanation."}},
-     {lbl:{ar:"شرح موجز للنهائي (المعلق)",en:"Brief explanation of the Final (Announcer)"},secs:35,say:null,hint:{ar:"المعلق يشرح النهائي باختصار للجمهور، حوالي 55 ثانية حتى أمر READY الأول.",en:"The Announcer briefly explains the Final to the spectators, about 55 seconds until the first READY."}}];
+     {lbl:{ar:"شرح موجز للنهائي (المعلق)",en:"Brief explanation of the Final (Announcer)"},secs:35,say:null,hint:BRIEF}];
    push({ph:1,tag:{ar:"المباراة",en:"Match"},title:{ar:"مواقع المجموعة 1: الأيسر على النقطة والأيمن خطوة للخلف",en:"Series 1 positions: left on the point, right one step back"},
-    desc:{ar:"ينقل 5، 6، 7، 8 ما تبقى من ذخيرة الاختبار إلى منطقة الذخيرة. {1} و{3} (A وC) على نقطة الرمي، و{2} و{4} (B وD) خطوة للخلف في منطقة الانتظار. في هذه الأثناء يقدّم المعلق شرحاً موجزاً للنهائي. يأتي أمر READY الأول قبل وقت البداية بـ20 ثانية، وATTENTION عند وقت البداية تماماً.",en:"5, 6, 7, 8 move their remaining sighting ammunition to the Ammunition Area. {1} and {3} (A and C) stand at the firing point; {2} and {4} (B and D) wait one step back in the Waiting Area. Meanwhile the Announcer gives a brief explanation of the Final. The first READY comes 20 seconds before the Start Time, and ATTENTION exactly at the Start Time."},
+    desc:{ar:"ينقل 5، 6، 7، 8 ما تبقى من ذخيرة الاختبار إلى منطقة الذخيرة. {1} و{3} (A وC) على نقطة الرمي، و{2} و{4} (B وD) خطوة للخلف في منطقة الانتظار. في هذه الأثناء يقدّم المعلق شرحاً موجزاً للنهائي. يأتي أمر READY الأول قبل وقت البداية بـ20 ثانية، وATTENTION عند وقت البداية تماماً. الشرح الموجز للنهائي: "+BRIEF.ar,en:"5, 6, 7, 8 move their remaining sighting ammunition to the Ammunition Area. {1} and {3} (A and C) stand at the firing point; {2} and {4} (B and D) wait one step back in the Waiting Area. Meanwhile the Announcer gives a brief explanation of the Final. The first READY comes 20 seconds before the Start Time, and ATTENTION exactly at the Start Time. Brief explanation of the Final: "+BRIEF.en},
     ref:"6.17.4 i",pos:pm(n=>[1,3].includes(n)?"fp":[2,4].includes(n)?"wait":"ammo"),stages:stg,cmds:[]});}
 
   // ---- match ----
@@ -643,29 +726,58 @@ function simulate(plan,names,quick){
     const groups=s<=3?[[1,3],[2,4],[5,7],[6,8]].map(g=>g.filter(n=>a.includes(n))).filter(g=>g.length):a.map(n=>[n]);
     groups.forEach((g,gi)=>{
       const nx=groups[gi+1]||[];
-      g.forEach(n=>{A[n].ser[s]=plan.hits[n][s]; A[n].last=plan.hits[n][s];});
-      const get=n=>plan.hits[n][s];
-      const stg=fireStages(g,get,20,gi===0&&s===1?{ar:"نهاية الشرح",en:"End of the explanation"}:null);
+      const IR={}, HH={}, held=[], dsqNow=[];
+      g.forEach(n=>{ const h=plan.hits[n][s].slice(); IR[n]=[];
+        IRR.forEach((x,ix)=>{ if(x.n===n&&(IRRK[x.k].s1?1:x.s)===s&&!applied[ix]){ applied[ix]=true; IR[n].push(x.k); if(IRRK[x.k].mod) IRRK[x.k].mod(h); } });
+        HH[n]=h; A[n].last=h;
+        if(IR[n].includes("dsq")) dsqNow.push(n);
+        else if(IR[n].some(k=>IRRK[k].rep)) held.push(n);
+        else { A[n].ser[s]=h; const d=IR[n].reduce((x,k)=>x+(IRRK[k].ded||0),0); if(d) A[n].ded[s]=d; if(IR[n].length) A[n].pen[s]={d,c:IR[n].map(k=>IRRK[k].code)}; } });
+      const get=n=>HH[n];
+      const sayOne=(n,h,ks)=>{ const v=cnt(h); const d=ks.reduce((x,k)=>x+(IRRK[k].ded||0),0); const ph=ks.filter(k=>IRRK[k].say&&!IRRK[k].rep).map(k=>IRRK[k].say);
+        if(!ph.length) return `${nm(n)} – ${WORDS[v]} ${v===1?"HIT":"HITS"}`; const t2=Math.max(0,v-d);
+        return `${nm(n)} – ${WORDS[v]} ${v===1?"HIT":"HITS"}. ${ph.join(". ")}. TOTAL ${WORDS[t2]} ${t2===1?"HIT":"HITS"}`; };
+      const sayList=g.filter(n=>!held.includes(n)).map(n=>dsqNow.includes(n)?`${nm(n)} – DISQUALIFIED`:sayOne(n,HH[n],IR[n]));
+      const repSay=sayList.length?sayList.join(". "):null;
+      const frep={}; g.forEach(n=>{ const d=A[n].ded[s]||0; frep[n]=dsqNow.includes(n)?n+" – DSQ":held.includes(n)?n+" – …":(n+" – "+Math.max(0,cnt(HH[n])-d)+(d?` (−${d})`:"")); });
+      const irrTxt=L2=>g.flatMap(n=>IR[n].map(k=>IRRK[k].note[L2].replace(/\{n\}/g,"{"+n+"}"))).join(" ");
+      const irrRef=[...new Set(g.flatMap(n=>IR[n].map(k=>IRRK[k].rule)))].join("; ");
+      const stg=fireStages(g,get,20,gi===0&&s===1?{ar:"نهاية الشرح",en:"End of the explanation"}:null,false,repSay);
       const nxtTxt=nx.length?{ar:` التالي: ${nx.map(n=>"{"+n+"}").join(" و")} في منطقة الانتظار.`,en:` Next: ${nx.map(n=>"{"+n+"}").join(" and ")} in the Waiting Area.`}:{ar:" آخر من يرمي في هذه المجموعة.",en:" Last to fire in this series."};
       push({ph:s<=3?1:2,tag:{ar:"المجموعة "+s,en:"Series "+s},
         title:g.length>1?{ar:`المجموعة ${s}: ${g.join(" و")} معاً`,en:`Series ${s}: ${g.join(" & ")} together`}:{ar:`المجموعة ${s}: الرامي ${g[0]} منفرداً`,en:`Series ${s}: athlete ${g[0]} alone`},
         desc:{ar:(g.length>1?`${g.map(n=>"{"+n+"}").join(" و")} يرميان معاً على النقطتين.`:`{${g[0]}} يرمي منفرداً؛ الترتيب من اليسار إلى اليمين (1 إلى 8) ولا تتغير المواقع.`)+" الأحمر ثم الأخضر بعد 7 ثوانٍ، 4 ثوانٍ للرمي، ثم يعود الرامي فوراً إلى منطقة الذخيرة. الإصابة 9.7 فأكثر."+nxtTxt.ar,
               en:(g.length>1?`${g.map(n=>"{"+n+"}").join(" and ")} fire together on the two points.`:`{${g[0]}} fires alone; order is left to right (1 to 8) and positions never change.`)+" Red, then green after 7 seconds, 4 seconds to fire, then the athlete goes straight back to the Ammunition Area. A hit is 9.7 or higher."+nxtTxt.en},
-        ref:s<=3?"6.17.4 d, i":"6.17.4 d, i, j",pos:pm(n=>g.includes(n)?"fp":nx.includes(n)?"wait":"ammo"),
+        ref:(s<=3?"6.17.4 d, i":"6.17.4 d, i, j")+(irrRef?"; "+irrRef:""),pos:pm(n=>g.includes(n)?"fp":nx.includes(n)?"wait":"ammo"),irr:g.some(n=>IR[n].length),frep,
         fire:{shooters:g,hits:Object.fromEntries(g.map(n=>[n,get(n)])),kind:"match",series:s},stages:stg,cmds:cmdsFrom(stg)});
+      { const last=STEPS_TMP(); if(last&&last.desc&&irrTxt("en")){ last.desc={ar:last.desc.ar+" ⚠ "+irrTxt("ar"),en:last.desc.en+" ⚠ "+irrTxt("en")}; } }
+      dsqNow.forEach(n=>{ const a=A[n]; Object.values(A).filter(b=>b.status==="out"&&!b.dsq).forEach(b=>{b.place--; b.medal=b.place===2?"s":b.place===3?"b":null;});
+        a.dsq=true; a.status="out"; a.place=8; a.elimOrder=elimCount++; });
+      held.forEach(n=>{ const ks=IR[n]; const h2=plan.rep&&plan.rep[n]&&plan.rep[n][s]?plan.rep[n][s].slice():[true,true,true,false,true];
+        A[n].ser[s]=h2; A[n].last=h2; const d=ks.reduce((x,k)=>x+(IRRK[k].ded||0),0); if(d) A[n].ded[s]=d; A[n].pen[s]={d,c:ks.map(k=>IRRK[k].code)};
+        const sayR=(()=>{ const v=cnt(h2); const ph=ks.filter(k=>IRRK[k].say).map(k=>IRRK[k].say); if(!ph.length) return `${nm(n)} – ${WORDS[v]} ${v===1?"HIT":"HITS"}`; const t2=Math.max(0,v-d); return `${nm(n)} – ${WORDS[v]} ${v===1?"HIT":"HITS"}. ${ph.join(". ")}. TOTAL ${WORDS[t2]} ${t2===1?"HIT":"HITS"}`; })();
+        const stgR=fireStages([n],()=>h2,20,{ar:"20 ثانية ليكون جاهزاً",en:"20 seconds to be ready"},false,sayR);
+        const rk=ks.find(k=>IRRK[k].rep);
+        push({ph:s<=3?1:2,tag:{ar:"المجموعة "+s,en:"Series "+s},
+          title:{ar:`المجموعة ${s}: إعادة المجموعة للرامي ${n}`,en:`Series ${s}: repeat series for athlete ${n}`},
+          desc:{ar:IRRK[rk].note.ar.replace(/\{n\}/g,"{"+n+"}")+" تُعاد المجموعة فوراً بأوامر الرمي العادية (READY … ATTENTION) ويُعلن رئيس ضباط الميدان نتيجتها.",
+                en:IRRK[rk].note.en.replace(/\{n\}/g,"{"+n+"}")+" The series is repeated at once with the normal firing commands (READY … ATTENTION) and the CRO reports its score."},
+          ref:IRRK[rk].rule,pos:pm(m=>m===n?"fp":nx.includes(m)?"wait":"ammo"),irr:true,frep:{[n]:n+" – "+Math.max(0,cnt(h2)-d)+(d?` (−${d})`:"")},
+          fire:{shooters:[n],hits:{[n]:h2},kind:"match",series:s},stages:stgR,cmds:cmdsFrom(stgR)});
+      });
     });
     results(s);
   }
-  function rankLine(){return act().sort((x,y)=>total(y)-total(x)||x.no-y.no).map(a=>`${a.no}: ${total(a)}`).join(" · ")}
+  function rankLine(){return act().sort((x,y)=>total(y)-total(x)||TBC(x.no,y.no)).map(a=>`${a.no}: ${total(a)}`).join(" · ")}
   function results(s){
     const TARGET={3:6,4:5,5:4,6:3,7:2,8:1};
     const notes={ar:[],en:[]}; const rl=rankLine(); const tieSet=new Set();
     if(s>=3){
       while(act().length>TARGET[s]){
-        const AA=act().sort((x,y)=>total(x)-total(y)||y.no-x.no); const low=total(AA[0]); const tied=AA.filter(a=>total(a)===low); const need=AA.length-TARGET[s];
+        const AA=act().sort((x,y)=>total(x)-total(y)||TBC(y.no,x.no)); const low=total(AA[0]); const tied=AA.filter(a=>total(a)===low); const need=AA.length-TARGET[s];
         if(tied.length<=need){tied.forEach(a=>{const p=elim(a.no);notes.ar.push(`أُقصي {${a.no}} (المركز ${p}).`);notes.en.push(`{${a.no}} is out (place ${p}).`);});continue;}
         if(tied.length>need) tied.forEach(a=>tieSet.add(a.no));
-        if(s<=5){tied.sort((x,y)=>y.no-x.no).slice(0,need).forEach(a=>{const p=elim(a.no);events.push({t:"t85",s});notes.ar.push(`تعادل عند ${low} حُسم برقم البداية: أُقصي {${a.no}} (المركز ${p}).`);notes.en.push(`Tie on ${low} decided by start number: {${a.no}} is out (place ${p}).`);});continue;}
+        if(s<=5){tied.sort((x,y)=>TBC(y.no,x.no)).slice(0,need).forEach(a=>{const p=elim(a.no);events.push({t:"t85",s});notes.ar.push(`تعادل عند ${low} حُسم برقم البداية: أُقصي {${a.no}} (المركز ${p}).`);notes.en.push(`Tie on ${low} decided by start number: {${a.no}} is out (place ${p}).`);});continue;}
         const pl=AA.length===2?1:AA.length; events.push({t:"so",place:pl,s});
         notes.ar.push(`تعادل عند ${low} بين ${tied.map(a=>"{"+a.no+"}").join(" و")} على ${PLACE[pl]?.ar||"المركز "+pl}: رمي فض تعادل.`);
         notes.en.push(`Tie on ${low} between ${tied.map(a=>"{"+a.no+"}").join(" and ")} for ${PLACE[pl]?.en||pl+"th"}: shoot-off.`);
@@ -676,7 +788,7 @@ function simulate(plan,names,quick){
     pushResults(s,notes,false,rl,[...tieSet]); after(s);
   }
   function pushResults(s,notes,so,rl,tie){
-    const stg=[{lbl:{ar:"توقف وتعليق",en:"Pause and commentary"},secs:18,say:null,hint:{ar:"توقف 15–20 ثانية يعلّق فيه المعلق على الترتيب والإقصاء.",en:"15–20 second pause; the Announcer comments on the ranking and eliminations."}}];
+    const stg=[{lbl:{ar:"توقف وتعليق",en:"Pause and commentary"},secs:18,say:null,hint:{ar:"توقف 15–20 ثانية يعلّق فيه المعلق على النتائج البارزة والإقصاء. لا يُعلن الترتيب؛ يظهر على لوحة النتائج فقط.",en:"15–20 second pause; the Announcer comments on notable scores and eliminations. The ranking is not announced; it is shown on the scoreboard only."}}];
     push({ph:s<=3?1:2,tag:{ar:"نتيجة المجموعة "+s,en:"Series "+s+" result"},title:{ar:`انتهت المجموعة ${s}`+(notes.ar.length?(so?": تعادل":": إقصاء"):""),en:`End of series ${s}`+(notes.en.length?(so?": tie":": elimination"):"")},
       desc:{ar:(notes.ar.join(" ")||(s<3?"لا إقصاء قبل نهاية المجموعة الثالثة.":"")),en:(notes.en.join(" ")||(s<3?"No elimination before the end of series 3.":""))},
       ref:"6.17.4 i, j, k",pos:pm(()=>"ammo"),tie:tie&&tie.length?tie:null,stages:stg,cmds:[]});
@@ -713,13 +825,13 @@ function simulate(plan,names,quick){
   }
   function finalStep(){
     const w=act()[0]; if(w){w.place=1;w.medal="g";}
-    const stg=[{lbl:{ar:"انتهاء النهائي",en:"End of the Final"},secs:3,say:"UNLOAD",hint:{ar:"بعد آخر مجموعة، ما لم يوجد تعادل أو احتجاج.",en:"After the last series, if there is no tie or protest."}},{lbl:{ar:"إعلان النتائج",en:"Results"},secs:3,say:"RESULTS ARE FINAL",hint:{ar:"ثم يُجمع أصحاب الميداليات في منطقة اللعب.",en:"Then the medallists are assembled on the FOP."}}];
-    push({ph:2,tag:{ar:"النهاية",en:"End"},title:{ar:"UNLOAD — النتائج نهائية",en:"UNLOAD — results are final"},
+    const stg=[{lbl:{ar:"انتهاء النهائي",en:"End of the Final"},secs:5,say:"UNLOAD … RESULTS ARE FINAL",hint:{ar:"أمر واحد بعد آخر مجموعة، ما لم يوجد تعادل أو احتجاج (بعد التأكد مع غرفة التحكم). ثم يُجمع أصحاب الميداليات في منطقة اللعب.",en:"One command after the last series, if there is no tie or protest (after checking with the Control Room). Then the medallists are assembled on the FOP."}}];
+    push({ph:2,tag:{ar:"النهاية",en:"End"},title:{ar:"UNLOAD … RESULTS ARE FINAL",en:"UNLOAD … RESULTS ARE FINAL"},
       desc:{ar:"لا تعادل ولا احتجاج. تجمع لجنة الحكام الثلاثة الأوائل في منطقة اللعب ويعلن المعلق البرونزية والفضية والذهبية. قبل إخراج أي مسدس يتحقق ضابط الميدان: الأجزاء مفتوحة، علم الأمان مثبت، الخزنة منزوعة والخزن فارغة، والمسدس في حقيبته.",en:"No tie or protest. The Jury assembles the top three on the FOP and the Announcer recognises bronze, silver and gold. Before any pistol leaves the line a Range Officer checks: action open, safety flag in, magazine removed and magazines unloaded, pistol boxed."},
       ref:"6.17.4 l",pos:pm(()=>"ammo"),stages:stg,cmds:cmdsFrom(stg)});
   }
   series(1);
-  return {steps,events};
+  return {steps,events,applied};
 }
 
 /* ================= state ================= */
@@ -731,9 +843,23 @@ function hasName(n){ return USE_NAMES && ENTRIES[n-1].name.trim()!==""; }
 function computeNames(){ NAMES=[1,2,3,4,5,6,7,8].map(n=>hasName(n)?ENTRIES[n-1].name.trim().toUpperCase():"ATHLETE "+n); }
 computeNames();
 let SCEN=0, PLAN=null, STEPS=[], EVENTS=[], I=0, SPEED=1, playT=null;
-function rebuild(keepI){ const r=simulate(PLAN,NAMES,false); STEPS=r.steps; EVENTS=r.events; if(!keepI) I=0; I=Math.min(I,STEPS.length-1); $("seek").max=STEPS.length-1; }
+let IRR_APPLIED=[];
+function rebuild(keepI){ const r=simulate(PLAN,NAMES,false); STEPS=r.steps; EVENTS=r.events; IRR_APPLIED=r.applied||[]; renderIrr(); if(!keepI) I=0; I=Math.min(I,STEPS.length-1); $("seek").max=STEPS.length-1; }
 function newScenario(k){ SCEN=k; PLAN=planFor(k); rebuild(false); stopPlay(); closeTrainer(); $("gate").hidden=true; render(false); }
 
+/* ================= irregularities panel ================= */
+function keepFill(sel,html){ const v=sel.value; sel.innerHTML=html; if([...sel.options].some(o=>o.value===v)) sel.value=v; }
+function renderIrr(){ if(!$("irrbox")||!PLAN) return; const tt=t(); PLAN.irr=PLAN.irr||[];
+  $("irrsum").textContent=tt.irrsum+(PLAN.irr.length?` (${PLAN.irr.length})`:""); $("irrhelp").textContent=tt.irrhelp; $("irradd").textContent=tt.irradd;
+  keepFill($("irrn"),[1,2,3,4,5,6,7,8].map(n=>`<option value="${n}">${esc(tt.irrath)} ${n}${hasName(n)?" · "+esc(NAMES[n-1]):""}</option>`).join(""));
+  keepFill($("irrs"),[1,2,3,4,5,6,7,8].map(s=>`<option value="${s}">${esc(tt.irrser)} ${s}</option>`).join(""));
+  keepFill($("irrk"),IRR_ORDER.map(k=>`<option value="${k}">${esc(L(IRRK[k].lbl))} · ${esc(IRRK[k].ded?"−"+IRRK[k].ded:IRRK[k].code)} (${esc(IRRK[k].rule.split(",")[0])})</option>`).join(""));
+  $("irrs").disabled=IRRK[$("irrk").value]&&IRRK[$("irrk").value].s1;
+  $("irrlist").innerHTML=PLAN.irr.length?PLAN.irr.map((x,i)=>`<li class="${IRR_APPLIED[i]===false?"na":""}">${esc(tt.irrser)} ${IRRK[x.k].s1?1:x.s} · ${esc(tt.irrath)} ${x.n}: ${esc(L(IRRK[x.k].lbl))} (${esc(IRRK[x.k].rule)})${IRR_APPLIED[i]===false?` <em>${esc(tt.irrna)}</em>`:""}<button class="btn" data-i="${i}" aria-label="remove">✕</button></li>`).join(""):`<li style="list-style:none">${esc(tt.irrnone)}</li>`; }
+function renderPenList(st){ const e=$("penlist"); if(!e) return; const rows=[];
+  for(let n=1;n<=8;n++){ const r=st.res[n]; if(r.dsq) rows.push(`<div><b>DSQ</b> · ${n}${hasName(n)?" "+esc(NAMES[n-1]):""}: ${esc(L(IRRK.dsq.lbl))} (${esc(IRRK.dsq.rule)})</div>`);
+    Object.entries(r.pen||{}).forEach(([s,p])=>rows.push(`<div><b>${p.d?"−"+p.d:"±0"}</b> · ${esc(t().irrser)} ${s} · ${n}${hasName(n)?" "+esc(NAMES[n-1]):""}: ${esc(p.c.join(", "))}</div>`)); }
+  e.innerHTML=rows.length?`<strong>${esc(t().penh)}</strong>`+rows.join(""):""; }
 /* ================= field ================= */
 const NS="http://www.w3.org/2000/svg";
 const el=(tag,at,p,tx)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(tx!=null)e.textContent=tx;if(p)p.appendChild(e);return e};
@@ -769,7 +895,8 @@ function reportOf(st){ const sg=st&&st.stages; if(!sg||!st.fire) return null; co
   return gi>=0&&sg.length-1>gi&&last.say?last.say:null; }
 /* show the announced hits under each target bank (null clears) */
 function fieldReport(st){ [1,2].forEach(b=>{ const e=RPTL[b]; if(!e) return; e.textContent=""; e.setAttribute("opacity",0); });
-  const rp=st&&reportOf(st); if(!rp) return; const sh=st.fire.shooters; const parts=rp.split(/\.\s+/);
+  const rp=st&&reportOf(st); if(!rp) return; const sh=st.fire.shooters;
+  if(st.frep){ sh.forEach(n=>{ const e=RPTL[BANK[SIDE[n]]]; if(e&&st.frep[n]){ e.textContent=st.frep[n]; e.setAttribute("opacity",1); } }); return; } const parts=rp.split(/\.\s+/);
   sh.forEach((n,i)=>{ const b=BANK[SIDE[n]]; const e=RPTL[b]; if(!e||!parts[i]) return; let tx=parts[i].replace(/\.$/,""); if(tx.length>26) tx=tx.replace(/^.*?(\s–\s)/,n+"$1"); e.textContent=tx; e.setAttribute("opacity",1); }); }
 /* command shown on the field between the two target banks */
 function fieldCmd(txt){ if(!CMDG) return; CMDT.textContent=txt||""; CMDG.setAttribute("opacity",txt?1:0); }
@@ -945,12 +1072,13 @@ function render(animate){
   $("bprev").disabled=I===0; $("bnext").disabled=I>=STEPS.length-1;
   $("seek").value=I; $("speedl").textContent=tt.speed; $("quizmel").textContent=tt.quizme;
   $("sp1").setAttribute("aria-pressed",SPEED===1); $("sp2").setAttribute("aria-pressed",SPEED===2);
-  fillSelect($("vmode"),tt.vmode); fillSelect($("vrate"),tt.vrate); fillSelect($("scen"),tt.scen,SCEN);
+  fillSelect($("vmode"),tt.vmode); fillSelect($("vrate"),tt.vrate); fillSelect($("scen"),tt.scen,SCEN); renderIrr(); fillSelect($("tbsel"),tt.tbopts,TB_LOW?0:1); voiceNote();
   $("bvoice").textContent=VOICE_ON?tt.voiceOff:tt.voiceOn; fillVoices();
   $("bstart").innerHTML=btnLbl(tt.fromStart); $("bstart").title=tt.fromStart; $("bstart").disabled=I===0&&!playT&&!PAUSE.on&&!TR; $("dlbtn").textContent=DL_DONE?tt.dlok:tt.dl; $("dlbtn").title=tt.dlt; $("kbdhint").innerHTML=tt.kbd; $("vcmdl").textContent=tt.vcmd; $("vexpl").textContent=tt.vexp; $("sndbtn").textContent=SOUND?tt.snd1:tt.snd0; $("sndbtn").setAttribute("aria-pressed",SOUND); $("bvoice").disabled=!synth; $("tbeep").disabled=!SOUND; $("clisten").disabled=!synth; $("fsbtn").textContent=document.fullscreenElement?tt.fsx:tt.fs; 
   const PL={1:{ar:"الذهبية",en:"gold"},3:{ar:"البرونزية",en:"bronze"},4:{ar:"المركز الرابع",en:"4th place"}};
   const seen=new Set(); const evs=EVENTS.filter(e=>{const k=e.t+e.s+(e.place||"");if(seen.has(k))return false;seen.add(k);return true;});
   $("scennote").textContent=!evs.length?tt.scenNote.none:evs.map(e=>e.t==="so"?`${tt.scenNote.so} ${e.s} (${L(PL[e.place])||e.place}).`:`${tt.scenNote.t85} ${e.s}.`).join(" ");
+  if(PLAN&&PLAN.irr&&PLAN.irr.length) $("scennote").textContent+=" "+(lang==="ar"?`مخالفات مضافة: ${PLAN.irr.length}. تظهر العقوبات باللون الأحمر في كارت النتائج وتحته.`:`Irregularities added: ${PLAN.irr.length}. Penalties are shown in red on the results card and listed under it.`);
   $("tautol").textContent=tt.auto; $("tbeepl").textContent=tt.beep; $("tnext").textContent=tt.nextStage; $("tclose").textContent=tt.close;
   $("tpause").textContent=TR&&TR.paused?tt.resume:tt.pause;
   $("timerlbl").textContent=tt.timer;
@@ -962,6 +1090,7 @@ function render(animate){
 function fillSelect(sel,opts,val){const v=val!=null?val:sel.selectedIndex; sel.innerHTML=opts.map((o,i)=>`<option value="${i}">${esc(o)}</option>`).join(""); sel.selectedIndex=Math.max(0,v);}
 function statusOf(st,n){const b=st.board[n];
   if(b.medal) return {k:b.medal,txt:t().st[b.medal]};
+  if(b.dsq) return {k:"out",txt:"DSQ"};
   if(b.status!=="active") return {k:"out",txt:`${t().st.out} (${b.place})`};
   if(FIRING_NOW&&st.fire&&st.fire.shooters.includes(n)) return {k:"shoot",txt:t().st.shoot};
   return {k:"",txt:t().st[st.pos[n]]||""};
@@ -973,9 +1102,9 @@ function renderBoard(){
   const st=pend?{board:STEPS[I-1].board,fire:st0.fire,pos:st0.pos}:st0;
   const rows=[1,2,3,4,5,6,7,8].map(n=>({n,b:st.board[n]}));
   const started=STEPS.slice(0,(pend?I-1:I)+1).some(x=>x.fire&&x.fire.kind==="match");
-  rows.sort((x,y)=>{const ax=x.b.status==="active",ay=y.b.status==="active"; if(ax!==ay) return ax?-1:1; if(!ax) return x.b.place-y.b.place; return started?(y.b.total-x.b.total||x.n-y.n):x.n-y.n;});
+  rows.sort((x,y)=>{const ax=x.b.status==="active",ay=y.b.status==="active"; if(ax!==ay) return ax?-1:1; if(!ax) return x.b.place-y.b.place; return started?(y.b.total-x.b.total||TBC(x.n,y.n)):x.n-y.n;});
   let h=`<thead><tr><th>${tt.col.rk}</th><th>${tt.col.sh}</th><th>${tt.col.last}</th><th>${tt.col.tot}</th><th>${tt.col.st}</th></tr></thead><tbody>`;
-  rows.forEach((r,i)=>{const s=statusOf(st,r.n); const rk=r.b.status!=="active"?r.b.place:(started?i+1:"–");
+  rows.forEach((r,i)=>{const s=statusOf(st,r.n); const rk=r.b.dsq?"DSQ":r.b.status!=="active"?r.b.place:(started?i+1:"–");
     const inAir=pend&&st0.fire&&st0.fire.shooters.includes(r.n);
     /* dots laid out like the 5 targets: shot 1 on the right-hand dot, shot 5 on the left */
     const dotsOf=(h,seen)=>[4,3,2,1,0].map(j=>j<seen?`<i class="${h[j]?"h":"m"}"></i>`:"<i></i>").join("");
@@ -995,12 +1124,12 @@ function renderResults(){
   let h=`<thead><tr><th>${tt.col.sh}</th>`; for(let s=1;s<=8;s++) h+=`<th class="${cs===s?"cur":""}">${s}</th>`; h+=`<th>${tt.col.so}</th><th>${tt.col.tot}</th><th>${tt.col.rk}</th></tr></thead><tbody>`;
   const started=STEPS.slice(0,(st===st0?I:I-1)+1).some(x=>x.fire&&x.fire.kind==="match");
   const rows=[1,2,3,4,5,6,7,8].map(n=>({n,r:st.res[n]}));
-  rows.sort((x,y)=>{const ax=x.r.status==="active",ay=y.r.status==="active"; if(ax!==ay) return ax?-1:1; if(!ax) return x.r.place-y.r.place; return started?(y.r.total-x.r.total||x.n-y.n):x.n-y.n;});
+  rows.sort((x,y)=>{const ax=x.r.status==="active",ay=y.r.status==="active"; if(ax!==ay) return ax?-1:1; if(!ax) return x.r.place-y.r.place; return started?(y.r.total-x.r.total||TBC(x.n,y.n)):x.n-y.n;});
   rows.forEach(({n,r},i)=>{const md=st.board[n].medal; const rk=r.status!=="active"?r.place:(started?i+1:"–");
     h+=`<tr class="${r.status!=="active"?"out":""} ${r.status!=="active"&&!md?"elim":""} ${md?"md-"+md:""} ${(st0.tie||[]).includes(n)?"tie":""} ${(st0.newOut||[]).includes(n)?"justout":""}"><td><span class="chip" style="background:${COLORS[n]};color:${INK[n]}">${n}</span>${nameTag(n)}${(st0.newOut||[]).includes(n)?` <span class="pill justout">${esc(md?t().st[md]:t().st.elimNow)}</span>`:""}</td>`;
-    for(let s=1;s<=8;s++) h+=`<td class="${cs===s?"cur":""}">${r.ser[s]!=null?r.ser[s]:""}</td>`;
-    h+=`<td>${r.so.join(" / ")}</td><td class="tot">${Object.keys(r.ser).length?r.total:"–"}</td><td class="rk">${rk}</td></tr>`;});
-  $("results").innerHTML=h+"</tbody>";
+    for(let s=1;s<=8;s++){ const pn=r.pen&&r.pen[s]; h+=`<td class="${cs===s?"cur":""} ${pn?"pen":""}" ${pn?`title="${esc(pn.c.join(", "))}"`:""}>${r.ser[s]!=null?r.ser[s]:""}${pn?`<sup>${pn.d?"−"+pn.d:""}${esc(pn.c.join(" "))}</sup>`:""}</td>`; }
+    h+=`<td>${r.so.join(" / ")}</td><td class="tot">${Object.keys(r.ser).length?r.total:"–"}</td><td class="rk">${r.dsq?"DSQ":rk}</td></tr>`;});
+  $("results").innerHTML=h+"</tbody>"; renderPenList(st);
 }
 
 /* ================= navigation ================= */
@@ -1119,8 +1248,8 @@ function voicesNow(){ try{ const v=synth?synth.getVoices():[]; if(v&&v.length) V
 function loadVoices(){ voicesNow(); fillVoices(); }
 let VOICE_PREF=null, EXP_PREF={}; try{ VOICE_PREF=localStorage.getItem("rfpm2-voice"); EXP_PREF=JSON.parse(localStorage.getItem("rfpm2-expvoice")||"{}")||{}; }catch(e){}
 /* voice gender from known voice names (the browser does not report it): commands = man, explanation = woman */
-const FEMV=/samantha|karen|moira|tessa|serena|fiona|victoria|allison|\bava\b|susan|zira|hazel|\bkate\b|catherine|martha|nicky|female|laila|mariam|hoda|salma|zariyah|amina|\bsara\b|noura|joanna|\bamy\b|emma|kendra|kimberly|salli|\bivy\b|libby|sonia|jenny|\baria\b|natasha|clara|veena|tessa|shelley|sandy|flo\b|grandma/i;
-const MALV=/daniel|arthur|\balex\b|\bfred\b|\btom\b|oliver|aaron|rishi|gordon|\blee\b|reed|\bmale\b|maged|tarik|naayf|hamed|shakir|bassel|david|\bmark\b|george|james|ryan|\bguy\b|davis|brian|matthew|joey|justin|russell|thomas|ralph|eddy|rocko|grandpa|junior/i;
+const FEMV=/google us english|google uk english female|michelle|emily|olivia|ashley|monica|nancy|\bana\b|\bella\b|elizabeth|maisie|amber|cora|fatima|amany|aysha|mouna|\biman\b|reem|\bamal\b|layla|\bsana\b|\brana\b|samantha|karen|moira|tessa|serena|fiona|victoria|allison|\bava\b|susan|zira|hazel|\bkate\b|catherine|martha|nicky|female|laila|mariam|hoda|salma|zariyah|amina|\bsara\b|noura|joanna|\bamy\b|emma|kendra|kimberly|salli|\bivy\b|libby|sonia|jenny|\baria\b|natasha|clara|veena|tessa|shelley|sandy|flo\b|grandma/i;
+const MALV=/google uk english male|christopher|\beric\b|steffan|william|\bliam\b|andrew|roger|\bomar\b|moaz|hamdan|\bali\b|daniel|arthur|\balex\b|\bfred\b|\btom\b|oliver|aaron|rishi|gordon|\blee\b|reed|\bmale\b|maged|tarik|naayf|hamed|shakir|bassel|david|\bmark\b|george|james|ryan|\bguy\b|davis|brian|matthew|joey|justin|russell|thomas|ralph|eddy|rocko|grandpa|junior/i;
 const vgen=v=>v?(FEMV.test(v.name)?"f":(MALV.test(v.name)?"m":"")):"";
 const gmark=v=>vgen(v)==="f"?" ♀":(vgen(v)==="m"?" ♂":"");
 const isEn=v=>(v.lang||"").toLowerCase().startsWith("en"), isAr=v=>(v.lang||"").toLowerCase().startsWith("ar");
@@ -1136,13 +1265,22 @@ function defaultExp(){ if(lang==="ar") return femAr(); const en=VOICES.filter(is
   const o=en.filter(v=>v.name!==c); return o.find(v=>vgen(v)==="f"&&/en-GB/i.test(v.lang))||o.find(v=>vgen(v)==="f"&&/en-US/i.test(v.lang))||o.find(v=>vgen(v)==="f")||o.find(v=>/en-US/i.test(v.lang)&&v.localService)||o.find(v=>/en-US/i.test(v.lang))||o.find(v=>v.localService)||o[0]||defaultEn(); }
 function fillExp(){ const sel=$("vexp"); if(!sel) return; const list=VOICES.filter(lang==="ar"?isAr:isEn); const d=defaultExp(); const keep=EXP_PREF[lang];
   sel.innerHTML=list.length?list.map(v=>`<option value="${esc(v.name)}">${esc(v.name)}${gmark(v)} (${esc(v.lang)})${d&&v.name===d.name?" ★":""}</option>`).join(""):`<option value="">${esc(t().novoice)}</option>`;
-  sel.value=list.some(v=>v.name===keep)?keep:(d?d.name:""); }
+  sel.value=list.some(v=>v.name===keep)?keep:(d?d.name:""); voiceNote(); }
 if(synth){ loadVoices(); try{ synth.addEventListener?synth.addEventListener("voiceschanged",loadVoices):(synth.onvoiceschanged=loadVoices); }catch(e){}
   let tries=0; const poll=setInterval(()=>{ const had=VOICES.length; voicesNow(); if(VOICES.length!==had) fillVoices(); if(VOICES.length||++tries>60) clearInterval(poll); },250); }
 function pickVoice(arabic,role){ voicesNow();
   if(role==="exp"){ const w=$("vexp").value; const v=VOICES.find(x=>x.name===w&&(arabic?isAr(x):isEn(x))); if(v) return v; if(arabic) return femAr(); const de=defaultExp(); if(de&&isEn(de)) return de; }
   if(arabic) return defaultAr();
   const want=$("vvoice").value; return VOICES.find(x=>x.name===want&&isEn(x)) || defaultEn(); }
+/* pitch: man (commands) lower, woman (explanations) higher. If both roles end up on the same voice, or a voice has the wrong gender, the pitch is pushed apart so they still sound different */
+function sameVoice(arabic){ const c=pickVoice(false,"cmd"), e=pickVoice(arabic,"exp"); return !c||!e||c.name===e.name; }
+function pitchFor(role,v,arabic){ const same=sameVoice(arabic);
+  if(role==="exp") return (same||vgen(v)==="m")?1.45:1.05;
+  return (same||vgen(v)==="f")?0.65:0.95; }
+function voiceNote(){ const n=$("vnote"); if(!n) return; const tt=t(); voicesNow();
+  if(!synth){ n.textContent=""; return; }
+  if(lang==="ar"&&!VOICES.some(isAr)){ n.textContent=tt.noar+" "+(sameVoice(false)?tt.vsame:""); return; }
+  n.textContent=sameVoice(lang==="ar")?tt.vsame:tt.vok; }
 /* spoken form only: م = متر, abbreviations letter by letter, ranges as "from … to …" */
 const sayable=(x,arabic)=>String(x)
   .replace(/Jury Member-in-Charge\s*\(JMIC\)/g,"Jury Member in Charge").replace(/Jury Member-in-Charge/g,"Jury Member in Charge")
@@ -1156,7 +1294,7 @@ function speak(text,force,onDone,role){
   segs.forEach(sg=>{ if(!sg.t) return; String(sg.t).split(/(?<=[.!?؟…])(?<!\bNO\.)\s+/).map(x=>x.trim()).filter(Boolean).forEach(x=>parts.push({t:x,r:sg.r||"cmd"})); });
   const rate=[1,.8,1.2][$("vrate").selectedIndex]||1;
   const go=()=>{ try{ window.__rfpmU=[]; parts.forEach(P=>{ const pt=P.t; const arabic=/[\u0600-\u06FF]/.test(pt); const v=pickVoice(arabic,P.r); const u=new SpeechSynthesisUtterance(sayable(pt,arabic));
-      if(v){u.voice=v;u.lang=v.lang;} else u.lang=arabic?"ar":"en-GB"; u.rate=rate; u.volume=1;
+      if(v){u.voice=v;u.lang=v.lang;} else u.lang=arabic?"ar":"en-GB"; u.rate=rate; u.volume=1; u.pitch=pitchFor(P.r,v,arabic);
       const hk=ANIM.hooks; if(hk){ if(/READY[.!]?$/.test(pt)) u.onstart=hk.ready; else if(/^ATTENTION[.!]?$/.test(pt)){ u.onstart=hk.attStart; u.onend=hk.attEnd; } } window.__rfpmU.push(u); synth.speak(u); });
       if(onDone&&window.__rfpmU.length){ const lu=window.__rfpmU[window.__rfpmU.length-1]; const prev=lu.onend; lu.onend=e=>{ prev&&prev(e); onDone(); }; } if(synth.paused&&synth.resume) synth.resume(); }catch(e){} };
   try{ if(synth.speaking||synth.pending){ synth.cancel(); setTimeout(go,80); } else go(); }catch(e){}
@@ -1391,8 +1529,8 @@ const CASES=[
   q:{ar:"هل هذا مسموح؟",en:"Is this allowed?"},o:[{ar:"نعم",en:"Yes"},{ar:"لا، غير مسموح في هذا الوقت",en:"No, not permitted at this time"},{ar:"نعم إذا كان المسدس فارغاً",en:"Yes, if the pistol is empty"},{ar:"نعم بدون رمي جاف",en:"Yes, without dry firing"}],a:1,
   e:{ar:"عند وضع المعدات على نقاط الرمي (20 دقيقة على الأقل قبل البداية) لا يُسمح بتمارين التصويب، ثم يعود الرماة إلى منطقة الإعداد.",en:"When equipment is placed on the points (at least 20 min before the start), aiming exercises are not permitted; athletes then return to the Preparation Area."},r:"6.17.1.14 b"},
  {h:{ar:"أمر النهاية",en:"End command"},x:{ar:"انتهت المجموعة 8 ولا يوجد تعادل ولا احتجاج.",en:"Series 8 is over with no tie and no protest."},
-  q:{ar:"ماذا يقول رئيس ضباط الميدان؟",en:"What does the CRO say?"},o:[{ar:"STOP فقط",en:"STOP only"},{ar:"UNLOAD ثم RESULTS ARE FINAL",en:"UNLOAD, then RESULTS ARE FINAL"},{ar:"END OF MATCH",en:"END OF MATCH"},{ar:"لا شيء، المعلق يعلن",en:"Nothing, the Announcer speaks"}],a:1,
-  e:{ar:"بعد المجموعة الثامنة وبدون تعادل أو احتجاج: UNLOAD ثم RESULTS ARE FINAL (حسب أوامر ISSF لعام 2026)، ثم يُتحقق من المسدسات قبل إخراجها.",en:"After series 8 with no tie or protest: UNLOAD, then RESULTS ARE FINAL (ISSF 2026 Commands and Announcements); pistols are checked before they leave the line."},r:"6.17.4 l, ISSF 2026 commands"}
+  q:{ar:"ماذا يقول رئيس ضباط الميدان؟",en:"What does the CRO say?"},o:[{ar:"STOP فقط",en:"STOP only"},{ar:"UNLOAD … RESULTS ARE FINAL (أمر واحد)",en:"UNLOAD … RESULTS ARE FINAL (one command)"},{ar:"END OF MATCH",en:"END OF MATCH"},{ar:"لا شيء، المعلق يعلن",en:"Nothing, the Announcer speaks"}],a:1,
+  e:{ar:"بعد المجموعة الثامنة وبدون تعادل أو احتجاج يعطي رئيس ضباط الميدان أمراً واحداً: UNLOAD … RESULTS ARE FINAL (حسب أوامر ISSF لعام 2026)، ثم يُتحقق من المسدسات قبل إخراجها.",en:"After series 8 with no tie or protest the CRO gives one command: UNLOAD … RESULTS ARE FINAL (ISSF 2026 Commands and Announcements); pistols are checked before they leave the line."},r:"6.17.4 l, ISSF 2026 commands"}
 ];
 let CI=0, CANS={}; const CORD={};
 function caseOrder(i){ if(!CORD[i]){ const a=CASES[i].o.map((_,k)=>k); for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1)); [a[j],a[r]]=[a[r],a[j]];} CORD[i]=a; } return CORD[i]; }
@@ -1425,10 +1563,14 @@ $("bplay").onclick=play; $("bpause").onclick=pauseAll;
 $("seek").oninput=e=>{stopPlay(); $("gate").hidden=true; go(+e.target.value,false);};
 $("sp1").onclick=()=>{SPEED=1;render(false)}; $("sp2").onclick=()=>{SPEED=2;render(false)};
 $("scen").onchange=e=>newScenario(+e.target.value);
+$("irrk").onchange=()=>renderIrr();
+$("irradd").onclick=()=>{ const k=$("irrk").value; PLAN.irr=PLAN.irr||[]; PLAN.irr.push({n:+$("irrn").value,s:IRRK[k].s1?1:+$("irrs").value,k}); rebuild(true); render(false); };
+$("irrlist").onclick=e=>{ const b=e.target.closest("button[data-i]"); if(!b) return; PLAN.irr.splice(+b.dataset.i,1); rebuild(true); render(false); };
+$("tbsel").onchange=e=>{ TB_LOW=+e.target.value===0; try{localStorage.setItem("rfpm2-tblow",TB_LOW?"1":"0")}catch(x){} newScenario(SCEN); };
 function restart(){ if(PAUSE.on) clearPause(); stopPlay(); closeTrainer(); $("gate").hidden=true; GATE_OK=false; try{synth&&synth.cancel()}catch(e){} go(0,false); }
 $("bstart").onclick=restart;
-$("vmode").onchange=()=>speakStep(); $("vvoice").onchange=e=>{ VOICE_PREF=e.target.value; try{localStorage.setItem("rfpm2-voice",VOICE_PREF)}catch(x){} fillExp(); speak("ATTENTION"); };
-$("vexp").onchange=e=>{ EXP_PREF[lang]=e.target.value; try{localStorage.setItem("rfpm2-expvoice",JSON.stringify(EXP_PREF))}catch(x){} speak(lang==="ar"?"هذا هو صوت الشرح.":"This is the explanation voice.",false,null,"exp"); }; $("vrate").onchange=()=>speakStep();
+$("vmode").onchange=()=>speakStep(); $("vvoice").onchange=e=>{ setTimeout(voiceNote,0); VOICE_PREF=e.target.value; try{localStorage.setItem("rfpm2-voice",VOICE_PREF)}catch(x){} fillExp(); speak("ATTENTION"); };
+$("vexp").onchange=e=>{ voiceNote(); EXP_PREF[lang]=e.target.value; try{localStorage.setItem("rfpm2-expvoice",JSON.stringify(EXP_PREF))}catch(x){} speak(lang==="ar"?"هذا هو صوت الشرح.":"This is the explanation voice.",false,null,"exp"); }; $("vrate").onchange=()=>speakStep();
 function applyNames(){ computeNames(); saveNames(); rebuild(true); render(false); }
 function renderNames(){ const tt=t(); const box=$("names"); box.innerHTML="";
   $("usenames").checked=USE_NAMES; $("usenamesl").textContent=tt.usenames; $("namespanel").hidden=!USE_NAMES;
